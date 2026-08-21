@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+{{ titulo }}
+{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/form_semillero.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div class="contenedor-formulario">
+
+    <!-- ==========================================
+         ENCABEZADO
+    =========================================== -->
+
+    <div class="formulario-encabezado">
+
+        <h1>{{ titulo }}</h1>
+
+        <p>
+            Completa la información del semillero de investigación.
+            Los campos seleccionados permiten definir su estructura,
+            responsables y características principales.
+        </p>
+
+    </div>
+
+
+    <!-- ==========================================
+         FORMULARIO
+    =========================================== -->
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <!-- ======================================
+             INFORMACIÓN GENERAL
+        ======================================= -->
+
+        <div class="grupo-formulario">
+
+            <h2>Información general</h2>
+
+            <div class="grid-campos">
+
+                <div class="campo">
+
+                    <label for="{{ form.nombre.id_for_label }}">
+                        Nombre
+                    </label>
+
+                    {{ form.nombre }}
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="{{ form.programa.id_for_label }}">
+                        Programa
+                    </label>
+
+                    {{ form.programa }}
+
+                </div>
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="{{ form.descripcion.id_for_label }}">
+                    Descripción
+                </label>
+
+                {{ form.descripcion }}
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="{{ form.linea_investigacion.id_for_label }}">
+                    Línea de investigación
+                </label>
+
+                {{ form.linea_investigacion }}
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="{{ form.justificacion.id_for_label }}">
+                    Justificación
+                </label>
+
+                {{ form.justificacion }}
+
+            </div>
+
+        </div>
+
+
+        <!-- ======================================
+             ADMINISTRACIÓN
+        ======================================= -->
+
+        <div class="grupo-formulario">
+
+            <h2>Administración del semillero</h2>
+
+            <div class="grid-campos">
+
+                <div class="campo">
+
+                    <label for="{{ form.estado.id_for_label }}">
+                        Estado
+                    </label>
+
+                    {{ form.estado }}
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="{{ form.docente_principal.id_for_label }}">
+                        Docente responsable
+                    </label>
+
+                    {{ form.docente_principal }}
+
+                </div>
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="{{ form.coordinadores_adicionales.id_for_label }}">
+                    Coordinadores adicionales
+                </label>
+
+                {{ form.coordinadores_adicionales }}
+
+            </div>
+
+        </div>
+
+
+        <!-- ======================================
+             BOTONES
+        ======================================= -->
+
+        <div class="botones">
+
+            <a
+                href="{% url 'administrar_semilleros' %}"
+                class="btn-cancelar"
+            >
+                Cancelar
+            </a>
+
+            <button
+                type="submit"
+                class="btn-guardar"
+            >
+                {{ texto_boton }}
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

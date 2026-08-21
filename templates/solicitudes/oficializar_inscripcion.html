@@ -1,0 +1,734 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Oficialización de inscripción - SIGES
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/base.css' %}"
+    >
+
+    <style>
+
+        /* ==========================================
+           CONTENEDOR PRINCIPAL
+        ========================================== */
+
+        .oficializacion-container {
+
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+
+        /* ==========================================
+           ENCABEZADO
+        ========================================== */
+
+        .oficializacion-header {
+
+            margin-bottom: 30px;
+        }
+
+
+        .oficializacion-header h1 {
+
+            color: var(--color-primario);
+            margin-bottom: 8px;
+        }
+
+
+        .oficializacion-header p {
+
+            color: var(--color-texto-suave);
+        }
+
+
+        /* ==========================================
+           TARJETA PRINCIPAL
+        ========================================== */
+
+        .oficializacion-card {
+
+            background: #ffffff;
+            border: 1px solid var(--color-borde);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .06);
+            margin-bottom: 25px;
+        }
+
+
+        /* ==========================================
+           INFORMACIÓN DE INSCRIPCIÓN
+        ========================================== */
+
+        .informacion-inscripcion {
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+
+        .dato {
+
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+
+        .dato span {
+
+            display: block;
+            font-size: 12px;
+            color: var(--color-texto-suave);
+            margin-bottom: 5px;
+        }
+
+
+        .dato strong {
+
+            color: #1f2937;
+            font-size: 15px;
+        }
+
+
+        /* ==========================================
+           ESTADO DOCUMENTAL
+        ========================================== */
+
+        .estado-documental {
+
+            margin-top: 25px;
+            padding: 15px 18px;
+            border-radius: 8px;
+            background: #fff8e1;
+            border: 1px solid #f1d98b;
+        }
+
+
+        .estado-documental strong {
+
+            display: block;
+            margin-bottom: 5px;
+        }
+
+
+        /* ==========================================
+           SECCIÓN DOCUMENTO
+        ========================================== */
+
+        .documento-section {
+
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+
+        .documento-section h2 {
+
+            color: var(--color-primario);
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+
+        .documento-section p {
+
+            color: var(--color-texto-suave);
+            line-height: 1.6;
+        }
+
+
+        /* ==========================================
+           ACCIONES
+        ========================================== */
+
+        .acciones-documento {
+
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+
+        .btn-documento {
+
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+
+        .btn-descargar {
+
+            background: var(--color-primario);
+            color: #ffffff;
+        }
+
+
+        .btn-descargar:hover {
+
+            opacity: .9;
+        }
+
+
+        /* ==========================================
+           FORMULARIO DE CARGA
+        ========================================== */
+
+        .formulario-carga {
+
+            margin-top: 25px;
+        }
+
+
+        .formulario-carga label {
+
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #374151;
+        }
+
+
+        .formulario-carga input[type="file"] {
+
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--color-borde);
+            border-radius: 8px;
+            background: #ffffff;
+        }
+
+
+        .btn-cargar {
+
+            margin-top: 15px;
+            background: #198754;
+            color: #ffffff;
+        }
+
+
+        .btn-cargar:hover {
+
+            background: #157347;
+        }
+
+
+        /* ==========================================
+           DOCUMENTO CARGADO
+        ========================================== */
+
+        .documento-cargado {
+
+            margin-top: 20px;
+            padding: 15px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 8px;
+        }
+
+
+        .documento-cargado strong {
+
+            color: #065f46;
+        }
+
+
+        /* ==========================================
+           OBSERVACIÓN
+        ========================================== */
+
+        .observacion {
+
+            margin-top: 20px;
+            padding: 15px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+        }
+
+
+        .observacion strong {
+
+            color: #991b1b;
+        }
+
+
+        /* ==========================================
+           VOLVER
+        ========================================== */
+
+        .volver {
+
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--color-secundario);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+
+        .volver:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* ==========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media (max-width: 700px) {
+
+            .informacion-inscripcion {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .oficializacion-card {
+
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    {% include "includes/navbar.html" %}
+
+
+    <main class="contenido-principal">
+
+
+        <div class="oficializacion-container">
+
+
+            <!-- ==========================================
+                 ENCABEZADO
+            ========================================== -->
+
+            <div class="oficializacion-header">
+
+                <h1>
+                    Oficialización de inscripción
+                </h1>
+
+                <p>
+                    Completa el proceso de oficialización de tu
+                    inscripción al semillero de investigación.
+                </p>
+
+            </div>
+
+
+            <!-- ==========================================
+                 INFORMACIÓN DE LA INSCRIPCIÓN
+            ========================================== -->
+
+            <div class="oficializacion-card">
+
+                <h2>
+                    Información de la inscripción
+                </h2>
+
+
+                <div class="informacion-inscripcion">
+
+
+                    <!-- ESTUDIANTE -->
+
+                    <div class="dato">
+
+                        <span>
+                            Estudiante
+                        </span>
+
+                        <strong>
+                            {{ inscripcion.estudiante.usuario.get_full_name }}
+                        </strong>
+
+                    </div>
+
+
+                    <!-- SEMILLERO -->
+
+                    <div class="dato">
+
+                        <span>
+                            Semillero
+                        </span>
+
+                        <strong>
+                            {{ inscripcion.semillero.nombre }}
+                        </strong>
+
+                    </div>
+
+
+                    <!-- CONVOCATORIA -->
+
+                    <div class="dato">
+
+                        <span>
+                            Convocatoria
+                        </span>
+
+                        <strong>
+                            {{ inscripcion.convocatoria.nombre }}
+                        </strong>
+
+                    </div>
+
+
+                    <!-- ESTADO DE INSCRIPCIÓN -->
+
+                    <div class="dato">
+
+                        <span>
+                            Estado de inscripción
+                        </span>
+
+                        <strong>
+                            {{ inscripcion.estado.nombre }}
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- ==========================================
+                     ESTADO DOCUMENTAL
+                =========================================== -->
+
+                <div class="estado-documental">
+
+                    <strong>
+                        Estado de documentación
+                    </strong>
+
+
+                    {% if inscripcion.estado_documental == "pendiente" %}
+
+                        Pendiente de documentación.
+
+
+                    {% elif inscripcion.estado_documental == "generado" %}
+
+                        Documento generado.
+                        Debes descargarlo, firmarlo y cargarlo nuevamente.
+
+
+                    {% elif inscripcion.estado_documental == "cargado" %}
+
+                        Documento firmado cargado.
+                        Está pendiente de revisión por el coordinador.
+
+
+                    {% elif inscripcion.estado_documental == "aprobado" %}
+
+                        Documentación aprobada.
+                        Tu inscripción ha sido oficializada.
+
+
+                    {% elif inscripcion.estado_documental == "rechazado" %}
+
+                        Documentación rechazada.
+                        Debes revisar la observación y cargar nuevamente
+                        el documento.
+
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- ==========================================
+                     DOCUMENTO
+                =========================================== -->
+
+                <div class="documento-section">
+
+
+                    <h2>
+                        Documento de inscripción
+                    </h2>
+
+
+                    <!-- ==========================================
+                         DOCUMENTO YA GENERADO
+                    =========================================== -->
+
+                    {% if inscripcion.documento_inscripcion %}
+
+                        <p>
+
+                            Descarga el documento de inscripción,
+                            fírmalo según las indicaciones correspondientes
+                            y posteriormente carga el documento firmado.
+
+                        </p>
+
+
+                        <div class="acciones-documento">
+
+                            <a
+                                href="{{ inscripcion.documento_inscripcion.url }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn-documento btn-descargar"
+                            >
+
+                                📄 Descargar documento
+
+                            </a>
+
+                        </div>
+
+
+                    <!-- ==========================================
+                         DOCUMENTO TODAVÍA NO GENERADO
+                    =========================================== -->
+
+                    {% else %}
+
+
+                        {% if inscripcion.estado_documental == "pendiente" %}
+
+                            <p>
+
+                                Tu inscripción ha sido aprobada por el
+                                coordinador.
+
+                                Ahora puedes generar el documento oficial
+                                <strong>F-IV-002</strong> para continuar
+                                con el proceso de oficialización.
+
+                            </p>
+
+
+                            <div class="acciones-documento">
+
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'generar_documento_inscripcion' inscripcion.id_inscripcion %}"
+                                >
+
+                                    {% csrf_token %}
+
+
+                                    <button
+                                        type="submit"
+                                        class="btn-documento btn-descargar"
+                                    >
+
+                                        📄 Generar F-IV-002
+
+                                    </button>
+
+                                </form>
+
+
+                            </div>
+
+
+                        {% else %}
+
+
+                            <p>
+
+                                El documento de inscripción aún no está
+                                disponible.
+
+                            </p>
+
+
+                        {% endif %}
+
+
+                    {% endif %}
+
+
+                    <!-- ==========================================
+                         OBSERVACIÓN DE RECHAZO
+                    =========================================== -->
+
+                    {% if inscripcion.estado_documental == "rechazado" and inscripcion.observacion_documental %}
+
+                        <div class="observacion">
+
+
+                            <strong>
+                                Observación del coordinador
+                            </strong>
+
+
+                            <p>
+
+                                {{ inscripcion.observacion_documental }}
+
+                            </p>
+
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- ==========================================
+                         CARGAR DOCUMENTO FIRMADO
+                    =========================================== -->
+
+                    {% if inscripcion.estado_documental == "generado" or inscripcion.estado_documental == "rechazado" %}
+
+
+                        <div class="formulario-carga">
+
+
+                            <form
+                                method="POST"
+                                enctype="multipart/form-data"
+                                action="{% url 'cargar_documento_firmado' inscripcion.id_inscripcion %}"
+                            >
+
+                                {% csrf_token %}
+
+
+                                <label for="documento_firmado">
+
+                                    Documento firmado
+
+                                </label>
+
+
+                                <input
+                                    type="file"
+                                    name="documento_firmado"
+                                    id="documento_firmado"
+                                    accept=".pdf,application/pdf"
+                                    required
+                                >
+
+
+                                <button
+                                    type="submit"
+                                    class="btn-documento btn-cargar"
+                                >
+
+                                    📤 Cargar documento firmado
+
+                                </button>
+
+
+                            </form>
+
+
+                        </div>
+
+
+                    {% endif %}
+
+
+                    <!-- ==========================================
+                         DOCUMENTO FIRMADO CARGADO
+                    =========================================== -->
+
+                    {% if inscripcion.documento_firmado %}
+
+
+                        <div class="documento-cargado">
+
+
+                            <strong>
+
+                                ✓ Documento firmado cargado
+
+                            </strong>
+
+
+                            {% if inscripcion.fecha_carga_documento %}
+
+                                <p>
+
+                                    Fecha de carga:
+
+                                    {{ inscripcion.fecha_carga_documento|date:"d/m/Y H:i" }}
+
+                                </p>
+
+                            {% endif %}
+
+
+                        </div>
+
+
+                    {% endif %}
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ==========================================
+                 VOLVER
+            =========================================== -->
+
+            <a
+                href="{% url 'dashboard' %}"
+                class="volver"
+            >
+
+                ← Volver al dashboard
+
+            </a>
+
+
+        </div>
+
+
+    </main>
+
+
+    {% include "includes/footer.html" %}
+
+
+</body>
+
+</html>

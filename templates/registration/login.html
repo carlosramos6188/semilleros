@@ -1,0 +1,373 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iniciar sesión - SIGES</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/variables.css' %}">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    display:flex;
+    min-height:100vh;
+    font-family:var(--fuente-principal);
+    background:#f5f7fb;
+}
+
+/*=========================
+PANEL IZQUIERDO
+==========================*/
+
+.panel-marca{
+
+    flex:1;
+
+    background:linear-gradient(135deg,#0B1F66,#0015A8);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+    position:relative;
+}
+
+.panel-marca::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:450px;
+    height:450px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.05);
+
+    top:-180px;
+    right:-180px;
+}
+
+.panel-marca::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:320px;
+    height:320px;
+
+    border-radius:50%;
+
+    background:rgba(252,196,61,.12);
+
+    bottom:-120px;
+    left:-120px;
+}
+
+.panel-marca img{
+
+    width:90%;
+
+    height:90%;
+
+    object-fit:contain;
+
+    position:relative;
+
+    z-index:2;
+}
+
+/*=========================
+PANEL DERECHO
+==========================*/
+
+.panel-form{
+
+    width:470px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+    background:#f8fafc;
+}
+
+/*=========================
+TARJETA LOGIN
+==========================*/
+
+.login-card{
+
+    max-width:390px;
+
+    border-radius:30px;
+
+    padding:55px;
+
+    background:#ffffff;
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.12);
+
+}
+
+.login-card h2{
+
+    font-size:34px;
+
+    color:var(--color-primario);
+
+    margin-bottom:8px;
+
+    text-align:center;
+}
+
+.subtitulo{
+
+    text-align:center;
+
+    color:#6b7280;
+
+    margin-bottom:35px;
+
+    font-size:14px;
+
+    line-height:1.6;
+}
+
+/*=========================
+CAMPOS
+==========================*/
+
+.campo{
+
+    margin-bottom:20px;
+}
+
+.campo label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:#374151;
+}
+
+.campo input{
+
+    width:100%;
+
+    padding:15px;
+
+    border:1px solid #d1d5db;
+
+    border-radius:10px;
+
+    font-size:15px;
+
+    transition:.25s;
+}
+
+.campo input:focus{
+
+    outline:none;
+
+    border-color:#1d4ed8;
+
+    box-shadow:0 0 0 4px rgba(29,78,216,.12);
+}
+
+.error-login{
+
+    background:#FEECEC;
+
+    color:#DC2626;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    margin-bottom:20px;
+
+    text-align:center;
+
+    font-size:14px;
+}
+
+/*=========================
+BOTÓN
+==========================*/
+
+.btn-entrar{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:var(--color-primario);
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.btn-entrar:hover{
+
+    transform:translateY(-2px);
+
+    background:var(--color-primario-hover);
+
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+.form-footer{
+
+    margin-top:25px;
+
+    text-align:center;
+
+    color:#6b7280;
+
+    font-size:13px;
+}
+
+/*=========================
+RESPONSIVE
+==========================*/
+
+@media(max-width:900px){
+
+    body{
+
+        flex-direction:column;
+    }
+
+    .panel-marca::before{
+
+    width:650px;
+    height:650px;
+
+    border-radius:45% 55% 40% 60%;
+
+    opacity:.08;
+}
+
+    .panel-form{
+
+    background:linear-gradient(
+        180deg,
+        #f8fafc,
+        #eef3ff
+    );
+}
+
+   .login-card{
+
+    background:rgba(255,255,255,.92);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.4);
+   }
+}
+
+</style>
+</head>
+<body>
+
+<div class="panel-marca">
+    <img src="{% static 'img/logo_blanco_dorado.png' %}" alt="Americana">
+</div>
+
+<div class="panel-form">
+
+    <div class="login-card">
+
+        <h2>Iniciar sesión</h2>
+
+        <p class="subtitulo">
+            Ingresa tus credenciales para acceder a SIGES
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error-login" style="background:#EAFBEF; color:var(--color-exito);">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="campo">
+                <label for="{{ form.username.id_for_label }}">
+                    Correo electrónico
+                </label>
+                {{ form.username }}
+            </div>
+
+            <div class="campo">
+                <label for="{{ form.password.id_for_label }}">
+                    Contraseña
+                </label>
+                {{ form.password }}
+            </div>
+
+            {% if form.errors %}
+            <div class="error-login">
+                Correo o contraseña incorrectos.
+            </div>
+            {% endif %}
+
+            <button class="btn-entrar" type="submit">
+                Entrar
+            </button>
+
+        </form>
+
+        <p class="form-footer">
+            ¿No tienes cuenta? <a href="{% url 'registro_estudiante' %}" style="color:var(--color-secundario); font-weight:600; text-decoration:none;">Regístrate aquí</a>
+        </p>
+
+        <p class="form-footer" style="margin-top:8px;">SIGES v2.0 · Corporación Universitaria Americana</p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

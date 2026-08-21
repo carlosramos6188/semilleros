@@ -1,0 +1,310 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+Administrar Convocatorias
+{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/administrar_convocatorias.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div class="contenedor-convocatorias">
+
+    <!-- ==========================================
+         ENCABEZADO
+    =========================================== -->
+
+    <div class="encabezado">
+
+        <div class="encabezado-info">
+
+            <span class="etiqueta-seccion">
+                Gestión académica
+            </span>
+
+            <h1>
+                Administración de Convocatorias
+            </h1>
+
+            <p class="subtitulo">
+                Gestiona las convocatorias de investigación de SIGES.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'crear_convocatoria' %}"
+            class="btn-nuevo"
+        >
+            Nueva Convocatoria
+        </a>
+
+    </div>
+
+
+    <!-- ==========================================
+         BUSCADOR
+    =========================================== -->
+
+    <div class="buscador">
+
+        <label for="buscarConvocatoria">
+            Buscar convocatoria
+        </label>
+
+        <input
+            type="text"
+            id="buscarConvocatoria"
+            placeholder="Nombre, periodo o tipo de convocatoria..."
+            autocomplete="off"
+        >
+
+    </div>
+
+
+    <!-- ==========================================
+         LISTADO
+    =========================================== -->
+
+    <div class="lista-convocatorias">
+
+        {% for convocatoria in convocatorias %}
+
+            <article class="card-convocatoria">
+
+                <!-- ==================================
+                     INFORMACIÓN
+                =================================== -->
+
+                <div class="informacion-convocatoria">
+
+                    <div class="titulo-convocatoria">
+
+                        <h2>
+                            {{ convocatoria.nombre }}
+                        </h2>
+
+
+                        {% if convocatoria.activa %}
+
+                            <span class="estado activo">
+                                Activa
+                            </span>
+
+                        {% else %}
+
+                            <span class="estado cerrada">
+                                Cerrada
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="datos-convocatoria">
+
+                        <div class="dato">
+
+                            <span class="dato-label">
+                                Periodo académico
+                            </span>
+
+                            <strong>
+                                {{ convocatoria.periodo_academico }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="dato">
+
+                            <span class="dato-label">
+                                Tipo de convocatoria
+                            </span>
+
+                            <strong>
+                                {{ convocatoria.tipo_convocatoria }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="dato">
+
+                            <span class="dato-label">
+                                Fecha de inicio
+                            </span>
+
+                            <strong>
+                                {{ convocatoria.fecha_inicio|date:"d/m/Y" }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="dato">
+
+                            <span class="dato-label">
+                                Fecha de cierre
+                            </span>
+
+                            <strong>
+                                {{ convocatoria.fecha_fin|date:"d/m/Y" }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================
+                     ACCIONES
+                =================================== -->
+
+                <div class="acciones">
+
+                    <!-- ACTIVAR / CERRAR -->
+
+                    <form
+                        method="POST"
+                        action="{% url 'cambiar_estado_convocatoria' convocatoria.id_convocatoria %}"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="btn-estado"
+                        >
+
+                            {% if convocatoria.activa %}
+                                Cerrar
+                            {% else %}
+                                Activar
+                            {% endif %}
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- EDITAR -->
+
+                    <a
+                        href="{% url 'editar_convocatoria' convocatoria.id_convocatoria %}"
+                        class="btn-editar"
+                    >
+                        Editar
+                    </a>
+
+
+                    <!-- ELIMINAR -->
+
+                    <form
+                        method="POST"
+                        action="{% url 'eliminar_convocatoria' convocatoria.id_convocatoria %}"
+                        onsubmit="return confirm('¿Deseas eliminar esta convocatoria?');"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="btn-eliminar"
+                        >
+                            Eliminar
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+
+        {% empty %}
+
+            <!-- ======================================
+                 SIN REGISTROS
+            ======================================= -->
+
+            <div class="sin-registros">
+
+                <h2>
+                    No existen convocatorias registradas
+                </h2>
+
+                <p>
+                    Puedes crear una nueva convocatoria utilizando
+                    el botón <strong>Nueva Convocatoria</strong>.
+                </p>
+
+                <a
+                    href="{% url 'crear_convocatoria' %}"
+                    class="btn-vacio"
+                >
+                    Crear convocatoria
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     BUSCADOR
+=========================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const buscador =
+        document.getElementById("buscarConvocatoria");
+
+    const tarjetas =
+        document.querySelectorAll(".card-convocatoria");
+
+
+    if (!buscador) {
+        return;
+    }
+
+
+    buscador.addEventListener("input", function () {
+
+        const texto =
+            this.value.toLowerCase().trim();
+
+
+        tarjetas.forEach(function (tarjeta) {
+
+            const contenido =
+                tarjeta.textContent.toLowerCase();
+
+
+            tarjeta.style.display =
+                contenido.includes(texto)
+                    ? ""
+                    : "none";
+
+        });
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

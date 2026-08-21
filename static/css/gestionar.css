@@ -1,0 +1,719 @@
+/* ==========================================
+   SIGES
+   GESTIÓN DE INSCRIPCIONES
+========================================== */
+
+
+/* ==========================================
+   CONTENEDOR
+========================================== */
+
+.contenedor-gestion{
+
+    width:100%;
+
+    max-width:1250px;
+
+    margin:0 auto;
+
+    padding:5px 0 35px;
+
+}
+
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+
+.encabezado-gestion{
+
+    margin-bottom:28px;
+
+}
+
+
+.etiqueta-seccion{
+
+    display:block;
+
+    width:fit-content;
+
+    margin-bottom:10px;
+
+    padding-bottom:6px;
+
+    color:var(--color-texto-suave);
+
+    font-size:12px;
+
+    font-weight:600;
+
+    border-bottom:3px solid var(--color-dorado);
+
+}
+
+
+.encabezado-gestion h1{
+
+    margin:0 0 8px;
+
+    color:var(--color-primario);
+
+    font-size:30px;
+
+    font-weight:700;
+
+    line-height:1.3;
+
+}
+
+
+.encabezado-gestion p{
+
+    max-width:750px;
+
+    margin:0;
+
+    color:var(--color-texto-suave);
+
+    font-size:14px;
+
+    line-height:1.6;
+
+}
+
+
+/* ==========================================
+   PANEL DE FILTROS
+========================================== */
+
+.panel-filtros{
+
+    margin-bottom:20px;
+
+    padding:18px 20px;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-borde-suave);
+
+    border-radius:var(--radio-mediano);
+
+    box-shadow:var(--sombra-card);
+
+}
+
+
+.filtros-contenido{
+
+    display:flex;
+
+    align-items:flex-end;
+
+    justify-content:space-between;
+
+    gap:30px;
+
+}
+
+
+.grupo-filtros{
+
+    flex:1;
+
+}
+
+
+.grupo-filtros label,
+.buscador label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    color:var(--color-texto);
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+
+/* ==========================================
+   FILTROS
+========================================== */
+
+.filtros{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:8px;
+
+}
+
+
+.btn-filtro{
+
+    min-height:36px;
+
+    padding:8px 15px;
+
+    background:#fff;
+
+    color:var(--color-texto-secundario);
+
+    border:1px solid var(--color-borde);
+
+    border-radius:var(--radio);
+
+    font-family:var(--fuente-principal);
+
+    font-size:12px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:var(--transicion-rapida);
+
+}
+
+
+.btn-filtro:hover{
+
+    border-color:var(--color-primario);
+
+    color:var(--color-primario);
+
+}
+
+
+.btn-filtro.btn-activo{
+
+    background:var(--color-primario);
+
+    color:#fff;
+
+    border-color:var(--color-primario);
+
+}
+
+
+/* ==========================================
+   BUSCADOR
+========================================== */
+
+.buscador{
+
+    width:330px;
+
+}
+
+
+.buscador input{
+
+    width:100%;
+
+    min-height:40px;
+
+    padding:9px 12px;
+
+    background:#fff;
+
+    color:var(--color-texto);
+
+    border:1px solid var(--color-borde);
+
+    border-radius:var(--radio);
+
+    box-sizing:border-box;
+
+    font-family:var(--fuente-principal);
+
+    font-size:13px;
+
+    outline:none;
+
+}
+
+
+.buscador input::placeholder{
+
+    color:var(--color-texto-claro);
+
+}
+
+
+.buscador input:focus{
+
+    border-color:var(--color-secundario);
+
+    box-shadow:
+        0 0 0 3px rgba(0,118,255,.10);
+
+}
+
+
+/* ==========================================
+   TABLA
+========================================== */
+
+.tabla-container{
+
+    width:100%;
+
+    overflow-x:auto;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-borde-suave);
+
+    border-radius:var(--radio-mediano);
+
+    box-shadow:var(--sombra-card);
+
+}
+
+
+.tabla-container table{
+
+    width:100%;
+
+    min-width:760px;
+
+    border-collapse:collapse;
+
+}
+
+
+.tabla-container thead{
+
+    background:var(--color-primario);
+
+}
+
+
+.tabla-container th{
+
+    padding:15px 18px;
+
+    color:#fff;
+
+    text-align:left;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.3px;
+
+}
+
+
+.tabla-container td{
+
+    padding:16px 18px;
+
+    color:var(--color-texto);
+
+    border-bottom:1px solid var(--color-borde-suave);
+
+    font-size:13px;
+
+    vertical-align:middle;
+
+}
+
+
+.tabla-container tbody tr{
+
+    background:var(--color-card);
+
+    transition:var(--transicion-rapida);
+
+}
+
+
+.tabla-container tbody tr:hover{
+
+    background:var(--color-fondo-hover);
+
+}
+
+
+.tabla-container tbody tr:last-child td{
+
+    border-bottom:none;
+
+}
+
+
+/* ==========================================
+   ESTUDIANTE
+========================================== */
+
+.estudiante-info strong{
+
+    display:block;
+
+    margin-bottom:4px;
+
+    color:var(--color-texto);
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+
+.estudiante-info span{
+
+    display:block;
+
+    color:var(--color-texto-suave);
+
+    font-size:11px;
+
+}
+
+
+.semillero-nombre{
+
+    color:var(--color-primario);
+
+    font-weight:600;
+
+}
+
+
+/* ==========================================
+   ESTADOS
+========================================== */
+
+.estado{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-height:27px;
+
+    padding:5px 10px;
+
+    border-radius:var(--radio-redondo);
+
+    font-size:10px;
+
+    font-weight:700;
+
+}
+
+
+.estado.pendiente{
+
+    background:#FFF4D6;
+
+    color:#8A5A00;
+
+    border:1px solid #EBCB78;
+
+}
+
+
+.estado.aprobado{
+
+    background:#E8F5E9;
+
+    color:#216E39;
+
+    border:1px solid #B7DFC0;
+
+}
+
+
+.estado.rechazado{
+
+    background:#FDE8ED;
+
+    color:#B30B32;
+
+    border:1px solid #F4B8C5;
+
+}
+
+
+/* ==========================================
+   ACCIONES
+========================================== */
+
+.acciones{
+
+    display:flex;
+
+    gap:7px;
+
+}
+
+
+.aprobar,
+.rechazar{
+
+    min-height:34px;
+
+    padding:7px 12px;
+
+    border-radius:var(--radio);
+
+    font-family:var(--fuente-principal);
+
+    font-size:11px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:var(--transicion-rapida);
+
+}
+
+
+.aprobar{
+
+    background:#fff;
+
+    color:var(--color-exito);
+
+    border:1px solid var(--color-exito);
+
+}
+
+
+.aprobar:hover{
+
+    background:var(--color-exito);
+
+    color:#fff;
+
+}
+
+
+.rechazar{
+
+    background:#fff;
+
+    color:var(--color-peligro);
+
+    border:1px solid var(--color-peligro);
+
+}
+
+
+.rechazar:hover{
+
+    background:var(--color-peligro);
+
+    color:#fff;
+
+}
+
+
+.sin-accion{
+
+    color:var(--color-texto-claro);
+
+    font-size:11px;
+
+}
+
+
+/* ==========================================
+   TABLA VACÍA
+========================================== */
+
+.tabla-vacia{
+
+    padding:45px 20px !important;
+
+    color:var(--color-texto-suave) !important;
+
+    text-align:center !important;
+
+}
+
+
+/* ==========================================
+   TOASTS
+========================================== */
+
+#toast-container{
+
+    position:fixed;
+
+    top:85px;
+
+    right:25px;
+
+    z-index:9999;
+
+}
+
+
+#toast-container .toast{
+
+    min-width:280px;
+
+    margin-bottom:10px;
+
+    padding:13px 16px;
+
+    border-radius:var(--radio);
+
+    color:#fff;
+
+    font-family:var(--fuente-principal);
+
+    font-size:12px;
+
+    font-weight:600;
+
+    box-shadow:var(--sombra-suave);
+
+}
+
+
+#toast-container .toast.success{
+
+    background:var(--color-exito);
+
+}
+
+
+#toast-container .toast.error{
+
+    background:var(--color-peligro);
+
+}
+
+
+#toast-container .toast.warning{
+
+    background:var(--color-advertencia);
+
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:850px){
+
+    .filtros-contenido{
+
+        flex-direction:column;
+
+        align-items:stretch;
+
+    }
+
+
+    .buscador{
+
+        width:100%;
+
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .contenedor-gestion{
+
+        padding:0 15px 30px;
+
+    }
+
+
+    .filtros{
+
+        display:grid;
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+
+    .btn-filtro{
+
+        width:100%;
+
+    }
+
+}
+
+
+@media(max-width:500px){
+
+    .contenedor-gestion{
+
+        padding:0 10px 25px;
+
+    }
+
+
+    .encabezado-gestion h1{
+
+        font-size:25px;
+
+    }
+
+
+    .filtros{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .acciones{
+
+        flex-direction:column;
+
+    }
+
+
+    .aprobar,
+    .rechazar{
+
+        width:100%;
+
+    }
+
+
+    #toast-container{
+
+        left:15px;
+
+        right:15px;
+
+        top:75px;
+
+    }
+
+
+    #toast-container .toast{
+
+        min-width:0;
+
+    }
+
+}

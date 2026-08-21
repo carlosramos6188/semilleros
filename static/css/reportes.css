@@ -1,0 +1,654 @@
+/* ==========================================
+   SIGES
+   MÓDULO DE REPORTES
+========================================== */
+
+.contenedor-reportes {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+
+.encabezado-reportes {
+    margin-bottom: 35px;
+}
+
+.etiqueta-seccion {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    color: #6b7280;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 3px solid #f2c94c;
+}
+
+.encabezado-reportes h1 {
+    margin: 0 0 10px;
+    var(--color-primario)
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.encabezado-reportes p {
+    max-width: 750px;
+    margin: 0;
+    color: #6b7280;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   GRID
+========================================== */
+
+.grid-reportes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+
+/* ==========================================
+   TARJETAS
+========================================== */
+
+.card-reporte {
+    display: flex;
+    min-height: 230px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 15px;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+
+    overflow: hidden;
+
+    transition: all 0.3s ease;
+}
+
+.card-reporte:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ==========================================
+   NÚMERO
+========================================== */
+
+.numero-reporte {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 70px;
+
+    padding-top: 25px;
+
+    background: var(--color-primario)
+
+    color: #ffffff;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   CONTENIDO
+========================================== */
+
+.contenido-reporte {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    flex: 1;
+
+    padding: 25px;
+}
+
+.contenido-reporte h2 {
+    margin: 0 0 12px;
+
+    color: var(--color-primario)
+
+    font-size: 19px;
+    font-weight: 700;
+
+    line-height: 1.4;
+}
+
+.contenido-reporte p {
+    margin: 0;
+
+    color: #6b7280;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    flex: 1;
+}
+
+
+/* =========================================
+   BOTÓN VER REPORTE
+========================================= */
+
+.btn-reporte{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:var(--color-primario);
+
+    color:#ffffff;
+
+    text-decoration:none;
+
+    padding:11px 20px;
+
+    border-radius:8px;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    transition:var(--transicion);
+
+    border:2px solid var(--color-primario);
+
+    margin-top:18px;
+
+}
+
+.btn-reporte:hover{
+
+    background:var(--color-primario-hover);
+
+    border-color:var(--color-primario-hover);
+
+    transform:translateY(-2px);
+
+    box-shadow:var(--sombra-suave);
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 850px) {
+
+    .grid-reportes {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 576px) {
+
+    .contenedor-reportes {
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    .encabezado-reportes h1 {
+        font-size: 26px;
+    }
+
+    .card-reporte {
+        min-height: 210px;
+    }
+
+    .numero-reporte {
+        width: 55px;
+        padding-top: 20px;
+    }
+
+    .contenido-reporte {
+        padding: 20px;
+    }
+
+    .contenido-reporte h2 {
+        font-size: 17px;
+    }
+
+}
+
+/* ==========================================
+   PÁGINAS INTERNAS DE REPORTES
+========================================== */
+
+.contenedor-reporte {
+
+    max-width: 1200px;
+
+    margin: 40px auto;
+
+    padding: 20px;
+
+}
+
+
+/* ==========================================
+   ENCABEZADO DEL REPORTE
+========================================== */
+
+.encabezado-reporte {
+
+    margin-bottom: 30px;
+
+}
+
+
+.encabezado-reporte h1 {
+
+    margin: 0 0 10px;
+
+    color: var(--color-primario)
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+}
+
+
+.encabezado-reporte p {
+
+    max-width: 750px;
+
+    margin: 0;
+
+    color: #6b7280;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==========================================
+   BUSCADOR
+========================================== */
+
+.panel-busqueda {
+
+    margin-bottom: 22px;
+
+    padding: 20px;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,.06);
+
+}
+
+
+.panel-busqueda label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #374151;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+
+.panel-busqueda input {
+
+    width: 100%;
+
+    max-width: 500px;
+
+    height: 42px;
+
+    padding: 10px 13px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    font-size: 13px;
+
+}
+
+
+.panel-busqueda input:focus {
+
+    border-color: var(--color-secundario);
+
+    box-shadow: 0 0 0 3px rgba(37,99,235,.10);
+
+}
+
+
+/* ==========================================
+   TABLA
+========================================== */
+
+.tabla-reporte {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    box-shadow: 0 6px 18px rgba(0,0,0,.07);
+
+}
+
+
+.tabla-reporte table {
+
+    width: 100%;
+
+    min-width: 850px;
+
+    border-collapse: collapse;
+
+}
+
+
+.tabla-reporte thead {
+
+    background: var(--color-primario)
+
+
+}
+
+
+.tabla-reporte th {
+
+    padding: 15px 18px;
+
+    color: #ffffff;
+
+    text-align: left;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: .3px;
+
+    white-space: nowrap;
+
+}
+
+
+.tabla-reporte td {
+
+    padding: 15px 18px;
+
+    color: #4b5563;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    font-size: 13px;
+
+    vertical-align: middle;
+
+}
+
+
+.tabla-reporte tbody tr {
+
+    transition: background .2s ease;
+
+}
+
+
+.tabla-reporte tbody tr:hover {
+
+    background: #f8fafc;
+
+}
+
+
+.tabla-reporte tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+
+/* ==========================================
+   DATOS DESTACADOS
+========================================== */
+
+.dato-principal {
+
+    color: var(--color-primario) !important;
+
+    font-weight: 700;
+
+}
+
+
+.cantidad-estudiantes {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 32px;
+
+    padding: 5px 9px;
+
+    background: #eef2ff;
+
+    color: #1e3a8a;
+
+    border-radius: 20px;
+
+    font-weight: 700;
+
+}
+
+
+.texto-vacio {
+
+    color: #9ca3af;
+
+    font-style: italic;
+
+}
+
+
+/* ==========================================
+   SIN REGISTROS
+========================================== */
+
+.sin-registros-reporte {
+
+    padding: 45px 20px !important;
+
+    text-align: center !important;
+
+    color: #6b7280 !important;
+
+}
+
+
+/* ==========================================
+   BOTONES DE EXPORTACIÓN
+========================================== */
+
+.botones-reportes {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 25px;
+
+    flex-wrap: wrap;
+
+}
+
+
+.btn-pdf,
+.btn-excel,
+.btn-volver {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 11px 18px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition: all .3s ease;
+
+}
+
+
+.btn-pdf {
+
+    background: #dc2626;
+
+    color: #ffffff;
+
+}
+
+
+.btn-pdf:hover {
+
+    background: #b91c1c;
+
+}
+
+
+.btn-excel {
+
+    background: #15803d;
+
+    color: #ffffff;
+
+}
+
+
+.btn-excel:hover {
+
+    background: #166534;
+
+}
+
+
+.btn-volver {
+
+    background: transparent;
+
+    color: var(--color-primario);
+
+    border: 2px solid var(--color-primario);
+
+}
+
+
+.btn-volver:hover {
+
+    background: var(--color-primario);
+
+    color: #ffffff;
+
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .contenedor-reporte {
+
+        margin: 20px auto;
+
+        padding: 15px;
+
+    }
+
+
+    .encabezado-reporte h1 {
+
+        font-size: 25px;
+
+    }
+
+
+    .botones-reportes {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+
+    .btn-pdf,
+    .btn-excel,
+    .btn-volver {
+
+        width: 100%;
+
+        box-sizing: border-box;
+
+    }
+
+}

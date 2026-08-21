@@ -1,0 +1,148 @@
+/* ==========================================
+   VARIABLES GLOBALES - SIGES
+   Sistema de Gestión de Semilleros
+   Corporación Universitaria Americana
+========================================== */
+
+:root {
+
+    /* ======================================
+       COLORES INSTITUCIONALES
+    ====================================== */
+
+    --color-primario: #1300FD;
+    --color-primario-hover: #0F00C7;
+
+    --color-secundario: #0076FF;
+    --color-secundario-hover: #005FCC;
+
+    --color-dorado: #FCC43D;
+    --color-dorado-hover: #E5AC1E;
+    --color-dorado-suave: #FFCA4C;
+
+
+    /* ======================================
+       COLORES DE ESTADO
+    ====================================== */
+
+    --color-exito: #2E7D32;
+    --color-peligro: #FF1046;
+    --color-advertencia: #FCC43D;
+    --color-info: #00B1B6;
+
+
+    /* ======================================
+       FONDOS
+    ====================================== */
+
+    --color-fondo: #F5F7FB;
+    --color-fondo-secundario: #EEF2F7;
+
+    --color-card: #FFFFFF;
+
+    --color-fondo-hover: #F1F4F9;
+
+
+    /* ======================================
+       TEXTOS
+    ====================================== */
+
+    --color-texto: #1F2937;
+    --color-texto-secundario: #4B5563;
+    --color-texto-suave: #6F6F6E;
+    --color-texto-claro: #9CA3AF;
+
+    --color-texto-inverso: #FFFFFF;
+
+
+    /* ======================================
+       BORDES
+    ====================================== */
+
+    --color-borde: #E0E0E0;
+    --color-borde-suave: #E9EDF3;
+    --color-borde-focus: #0076FF;
+
+
+    /* ======================================
+       TIPOGRAFÍA
+    ====================================== */
+
+    --fuente-principal:
+        'Montserrat',
+        'Segoe UI',
+        Tahoma,
+        Geneva,
+        Verdana,
+        sans-serif;
+
+
+    /* ======================================
+       RADIOS
+    ====================================== */
+
+    --radio-pequeno: 6px;
+    --radio: 12px;
+    --radio-mediano: 16px;
+    --radio-grande: 20px;
+    --radio-extra-grande: 28px;
+
+    --radio-redondo: 999px;
+
+
+    /* ======================================
+       SOMBRAS
+    ====================================== */
+
+    --sombra-suave:
+        0 4px 12px rgba(19, 0, 253, .08);
+
+    --sombra-media:
+        0 8px 20px rgba(19, 0, 253, .14);
+
+    --sombra-grande:
+        0 16px 40px rgba(19, 0, 253, .12);
+
+    --sombra-card:
+        0 6px 24px rgba(15, 23, 42, .08);
+
+
+    /* ======================================
+       ESPACIADO
+    ====================================== */
+
+    --espacio-xs: 4px;
+    --espacio-sm: 8px;
+    --espacio-md: 16px;
+    --espacio-lg: 24px;
+    --espacio-xl: 32px;
+    --espacio-xxl: 48px;
+
+
+    /* ======================================
+       TRANSICIONES
+    ====================================== */
+
+    --transicion-rapida: .15s ease;
+    --transicion: .30s ease;
+    --transicion-lenta: .45s ease;
+
+
+    /* ======================================
+       DIMENSIONES
+    ====================================== */
+
+    --ancho-contenedor: 1400px;
+    --ancho-contenido: 1200px;
+
+
+    /* ======================================
+       CAPAS
+    ====================================== */
+
+    --z-base: 1;
+    --z-dropdown: 100;
+    --z-navbar: 500;
+    --z-modal: 1000;
+    --z-notificacion: 1100;
+}

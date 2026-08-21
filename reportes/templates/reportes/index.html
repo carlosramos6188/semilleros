@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+Módulo de Reportes
+{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/reportes.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div class="contenedor-reportes">
+
+    <!-- ENCABEZADO -->
+
+    <div class="encabezado-reportes">
+
+        <span class="etiqueta-seccion">
+            Información y análisis
+        </span>
+
+        <h1>
+            Módulo de Reportes
+        </h1>
+
+        <p>
+            Consulta información estadística y administrativa
+            del Sistema Integral de Gestión de Semilleros.
+        </p>
+
+    </div>
+
+
+    <!-- REPORTES -->
+
+    <div class="grid-reportes">
+
+
+        <!-- REPORTE 1 -->
+
+        <div class="card-reporte">
+
+            <div class="numero-reporte">
+                01
+            </div>
+
+            <div class="contenido-reporte">
+
+                <h2>
+                    Estudiantes por Semillero
+                </h2>
+
+                <p>
+                    Consulta la cantidad de estudiantes aprobados
+                    que pertenecen a cada semillero de investigación.
+                </p>
+
+                <a
+                    href="{% url 'reporte_estudiantes_semillero' %}"
+                    class="btn-reporte"
+                >
+                    Ver reporte
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- REPORTE 2 -->
+
+        <div class="card-reporte">
+
+            <div class="numero-reporte">
+                02
+            </div>
+
+            <div class="contenido-reporte">
+
+                <h2>
+                    Semilleros por Facultad
+                </h2>
+
+                <p>
+                    Visualiza los semilleros de investigación
+                    agrupados de acuerdo con su facultad.
+                </p>
+
+                <a
+                    href="{% url 'reporte_semilleros_facultad' %}"
+                    class="btn-reporte"
+                >
+                    Ver reporte
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- REPORTE 3 -->
+
+        <div class="card-reporte">
+
+            <div class="numero-reporte">
+                03
+            </div>
+
+            <div class="contenido-reporte">
+
+                <h2>
+                    Inscripciones por Convocatoria
+                </h2>
+
+                <p>
+                    Consulta las inscripciones realizadas
+                    durante las diferentes convocatorias.
+                </p>
+
+                <a
+                    href="{% url 'reporte_inscripciones_convocatoria' %}"
+                    class="btn-reporte"
+                >
+                    Ver reporte
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- REPORTE 4 -->
+
+        <div class="card-reporte">
+
+            <div class="numero-reporte">
+                04
+            </div>
+
+            <div class="contenido-reporte">
+
+                <h2>
+                    Docentes con más estudiantes
+                </h2>
+
+                <p>
+                    Identifica los docentes responsables con
+                    mayor cantidad de estudiantes aprobados.
+                </p>
+
+                <a
+                    href="{% url 'reporte_docentes_mas_estudiantes' %}"
+                    class="btn-reporte"
+                >
+                    Ver reporte
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+{% endblock %}

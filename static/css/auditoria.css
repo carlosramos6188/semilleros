@@ -1,0 +1,631 @@
+/* ==========================================
+   SIGES
+   AUDITORÍA DEL SISTEMA
+========================================== */
+
+
+/* ==========================================
+   CONTENEDOR
+========================================== */
+
+.contenedor-auditoria{
+
+    width:100%;
+
+    max-width:1250px;
+
+    margin:0 auto;
+
+}
+
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+
+.encabezado-auditoria{
+
+    margin-bottom:28px;
+
+}
+
+
+.etiqueta-seccion{
+
+    display:block;
+
+    width:fit-content;
+
+    margin-bottom:10px;
+
+    padding-bottom:6px;
+
+    color:var(--color-texto-suave);
+
+    font-size:12px;
+
+    font-weight:600;
+
+    border-bottom:3px solid var(--color-dorado);
+
+}
+
+
+.encabezado-auditoria h1{
+
+    margin:0 0 8px;
+
+    color:var(--color-primario);
+
+    font-size:30px;
+
+    font-weight:700;
+
+}
+
+
+.encabezado-auditoria p{
+
+    max-width:750px;
+
+    margin:0;
+
+    color:var(--color-texto-suave);
+
+    font-size:14px;
+
+    line-height:1.6;
+
+}
+
+
+/* ==========================================
+   PANEL DE FILTROS
+========================================== */
+
+.panel-filtros{
+
+    margin-bottom:22px;
+
+    padding:20px;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-borde-suave);
+
+    border-radius:var(--radio-mediano);
+
+    box-shadow:var(--sombra-card);
+
+}
+
+
+.filtros-auditoria{
+
+    display:grid;
+
+    grid-template-columns:
+        minmax(250px,2fr)
+        minmax(170px,1fr)
+        minmax(170px,1fr)
+        auto;
+
+    align-items:end;
+
+    gap:15px;
+
+}
+
+
+.campo-filtro{
+
+    min-width:0;
+
+}
+
+
+.campo-filtro label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    color:var(--color-texto);
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+
+.input-busqueda,
+.select-filtro{
+
+    width:100%;
+
+    height:40px;
+
+    padding:8px 11px;
+
+    background:#fff;
+
+    color:var(--color-texto);
+
+    border:1px solid var(--color-borde);
+
+    border-radius:var(--radio);
+
+    box-sizing:border-box;
+
+    font-family:var(--fuente-principal);
+
+    font-size:13px;
+
+    outline:none;
+
+}
+
+
+.input-busqueda:focus,
+.select-filtro:focus{
+
+    border-color:var(--color-secundario);
+
+    box-shadow:
+        0 0 0 3px rgba(0,118,255,.10);
+
+}
+
+
+/* ==========================================
+   BOTONES FILTRO
+========================================== */
+
+.botones-filtro{
+
+    display:flex;
+
+    gap:8px;
+
+}
+
+
+.btn-buscar,
+.btn-limpiar{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    height:40px;
+
+    padding:0 16px;
+
+    border-radius:var(--radio);
+
+    font-family:var(--fuente-principal);
+
+    font-size:12px;
+
+    font-weight:600;
+
+    text-decoration:none;
+
+    cursor:pointer;
+
+    box-sizing:border-box;
+
+    transition:var(--transicion-rapida);
+
+}
+
+
+.btn-buscar{
+
+    background:var(--color-primario);
+
+    color:#fff;
+
+    border:1px solid var(--color-primario);
+
+}
+
+
+.btn-buscar:hover{
+
+    background:var(--color-primario-hover);
+
+    border-color:var(--color-primario-hover);
+
+}
+
+
+.btn-limpiar{
+
+    background:#fff;
+
+    color:var(--color-peligro);
+
+    border:1px solid var(--color-peligro);
+
+}
+
+
+.btn-limpiar:hover{
+
+    background:var(--color-peligro);
+
+    color:#fff;
+
+}
+
+
+/* ==========================================
+   TABLA
+========================================== */
+
+.tabla-auditoria{
+
+    width:100%;
+
+    overflow-x:auto;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-borde-suave);
+
+    border-radius:var(--radio-mediano);
+
+    box-shadow:var(--sombra-card);
+
+}
+
+
+.tabla-auditoria table{
+
+    width:100%;
+
+    min-width:900px;
+
+    border-collapse:collapse;
+
+}
+
+
+.tabla-auditoria thead{
+
+    background:var(--color-primario);
+
+}
+
+
+.tabla-auditoria th{
+
+    padding:15px 18px;
+
+    color:#fff;
+
+    text-align:left;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.3px;
+
+    white-space:nowrap;
+
+}
+
+
+.tabla-auditoria td{
+
+    padding:15px 18px;
+
+    color:var(--color-texto-secundario);
+
+    border-bottom:1px solid var(--color-borde-suave);
+
+    font-size:13px;
+
+    vertical-align:middle;
+
+}
+
+
+.tabla-auditoria tbody tr{
+
+    transition:var(--transicion-rapida);
+
+}
+
+
+.tabla-auditoria tbody tr:hover{
+
+    background:var(--color-fondo-hover);
+
+}
+
+
+.tabla-auditoria tbody tr:last-child td{
+
+    border-bottom:none;
+
+}
+
+
+/* ==========================================
+   FECHA
+========================================== */
+
+.fecha{
+
+    color:var(--color-texto-suave) !important;
+
+    white-space:nowrap;
+
+    font-size:12px !important;
+
+}
+
+
+/* ==========================================
+   USUARIO
+========================================== */
+
+.usuario-auditoria strong{
+
+    display:block;
+
+    margin-bottom:3px;
+
+    color:var(--color-texto);
+
+    font-size:13px;
+
+}
+
+
+.usuario-auditoria span{
+
+    display:block;
+
+    color:var(--color-texto-suave);
+
+    font-size:11px;
+
+}
+
+
+.usuario-sistema{
+
+    color:var(--color-texto-suave);
+
+    font-weight:600;
+
+}
+
+
+/* ==========================================
+   MÓDULO
+========================================== */
+
+.badge-modulo{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    padding:5px 9px;
+
+    background:#F3F4F8;
+
+    color:var(--color-primario);
+
+    border:1px solid var(--color-borde);
+
+    border-radius:var(--radio-redondo);
+
+    font-size:10px;
+
+    font-weight:700;
+
+}
+
+
+/* ==========================================
+   ACCIONES
+========================================== */
+
+.badge-accion{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    padding:5px 10px;
+
+    border-radius:var(--radio-redondo);
+
+    font-size:10px;
+
+    font-weight:700;
+
+    white-space:nowrap;
+
+}
+
+
+.badge-crear{
+
+    background:#E8F5E9;
+
+    color:#216E39;
+
+}
+
+
+.badge-consultar{
+
+    background:#E8F0FE;
+
+    color:#2457A6;
+
+}
+
+
+.badge-aprobar{
+
+    background:#E8F5E9;
+
+    color:#216E39;
+
+}
+
+
+.badge-rechazar{
+
+    background:#FDE8ED;
+
+    color:#B30B32;
+
+}
+
+
+.badge-editar{
+
+    background:#FFF4D6;
+
+    color:#8A5A00;
+
+}
+
+
+.badge-pdf{
+
+    background:#FDE8ED;
+
+    color:#B30B32;
+
+}
+
+
+.badge-excel{
+
+    background:#E8F5E9;
+
+    color:#216E39;
+
+}
+
+
+/* ==========================================
+   DESCRIPCIÓN
+========================================== */
+
+.descripcion{
+
+    max-width:420px;
+
+    color:var(--color-texto-secundario);
+
+    line-height:1.5;
+
+}
+
+
+/* ==========================================
+   SIN REGISTROS
+========================================== */
+
+.sin-registros{
+
+    padding:45px 20px !important;
+
+    color:var(--color-texto-suave) !important;
+
+    text-align:center !important;
+
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:950px){
+
+    .filtros-auditoria{
+
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+
+    }
+
+
+    .campo-busqueda{
+
+        grid-column:1/-1;
+
+    }
+
+
+    .botones-filtro{
+
+        grid-column:1/-1;
+
+    }
+
+}
+
+
+@media(max-width:600px){
+
+    .contenedor-auditoria{
+
+        padding:0 5px;
+
+    }
+
+
+    .encabezado-auditoria h1{
+
+        font-size:25px;
+
+    }
+
+
+    .filtros-auditoria{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .campo-busqueda{
+
+        grid-column:auto;
+
+    }
+
+
+    .botones-filtro{
+
+        grid-column:auto;
+
+    }
+
+
+    .btn-buscar,
+    .btn-limpiar{
+
+        flex:1;
+
+    }
+
+}

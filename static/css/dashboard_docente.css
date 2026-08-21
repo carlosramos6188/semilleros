@@ -1,0 +1,605 @@
+/* ==========================================
+   SIGES
+   DASHBOARD DOCENTE
+========================================== */
+
+
+/* ==========================================
+   CONTENEDOR
+========================================== */
+
+.dashboard-docente{
+
+    width:100%;
+
+    max-width:1400px;
+
+    margin:0 auto;
+
+    padding:40px 30px 60px;
+}
+
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+
+.dashboard-docente .encabezado{
+
+    margin-bottom:30px;
+}
+
+
+.dashboard-docente h1{
+
+    margin:0 0 8px;
+
+    color:var(--color-primario);
+
+    font-size:32px;
+
+    font-weight:700;
+
+    line-height:1.25;
+}
+
+
+.dashboard-docente .subtitulo{
+
+    max-width:900px;
+
+    margin:0;
+
+    color:var(--color-texto-suave);
+
+    font-size:14px;
+
+    line-height:1.7;
+}
+
+
+.dashboard-docente .subtitulo strong{
+
+    color:var(--color-primario);
+
+    font-weight:700;
+}
+
+
+/* ==========================================
+   ESTADÍSTICAS
+========================================== */
+
+.dashboard-docente .estadisticas{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:20px;
+
+    margin-bottom:35px;
+}
+
+
+.dashboard-docente .stat-card{
+
+    min-height:145px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:25px;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-borde-suave);
+
+    border-top:4px solid var(--color-primario);
+
+    border-radius:var(--radio-mediano);
+
+    box-shadow:var(--sombra-card);
+
+    text-align:center;
+
+    transition:
+        transform var(--transicion),
+        box-shadow var(--transicion),
+        background var(--transicion);
+}
+
+
+.dashboard-docente .stat-card:nth-child(2){
+
+    border-top-color:var(--color-dorado);
+}
+
+
+.dashboard-docente .stat-card:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:var(--sombra-media);
+
+    background:var(--color-fondo-hover);
+}
+
+
+.dashboard-docente .stat-card h2{
+
+    margin:0 0 8px;
+
+    color:var(--color-primario);
+
+    font-size:34px;
+
+    font-weight:700;
+
+    line-height:1;
+}
+
+
+.dashboard-docente .stat-card p{
+
+    margin:0;
+
+    color:var(--color-texto-suave);
+
+    font-size:11px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.5px;
+}
+
+
+/* ==========================================
+   SECCIÓN
+========================================== */
+
+.dashboard-docente .seccion{
+
+    margin-top:0;
+}
+
+
+.seccion-header{
+
+    margin-bottom:20px;
+}
+
+
+.seccion-header h2{
+
+    margin:0 0 6px;
+
+    color:var(--color-primario);
+
+    font-size:22px;
+
+    font-weight:700;
+}
+
+
+.seccion-header p{
+
+    margin:0;
+
+    color:var(--color-texto-suave);
+
+    font-size:13px;
+
+    line-height:1.5;
+}
+
+
+/* ==========================================
+   GRID DE SEMILLEROS
+========================================== */
+
+.lista-semilleros{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(340px,1fr)
+        );
+
+    gap:24px;
+}
+
+
+/* ==========================================
+   TARJETA SEMILLERO
+========================================== */
+
+.card-semillero{
+
+    min-width:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-borde-suave);
+
+    border-top:4px solid var(--color-primario);
+
+    border-radius:var(--radio-mediano);
+
+    box-shadow:var(--sombra-card);
+
+    padding:25px;
+
+    transition:
+        transform var(--transicion),
+        box-shadow var(--transicion),
+        border-color var(--transicion);
+}
+
+
+.card-semillero:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:var(--sombra-media);
+
+    border-top-color:var(--color-dorado);
+}
+
+
+/* ==========================================
+   CONTENIDO
+========================================== */
+
+.card-contenido{
+
+    flex:1;
+}
+
+
+.card-header{
+
+    margin-bottom:18px;
+
+    padding-bottom:15px;
+
+    border-bottom:1px solid var(--color-borde-suave);
+}
+
+
+.card-semillero h3{
+
+    margin:0 0 10px;
+
+    color:var(--color-primario);
+
+    font-size:19px;
+
+    font-weight:700;
+
+    line-height:1.35;
+}
+
+
+/* ==========================================
+   ESTADO
+========================================== */
+
+.estado{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    min-height:27px;
+
+    padding:5px 11px;
+
+    border-radius:var(--radio-redondo);
+
+    font-size:11px;
+
+    font-weight:700;
+}
+
+
+.estado.disponible{
+
+    background:#E8F5E9;
+
+    color:#256628;
+
+    border:1px solid #B9DEBC;
+}
+
+
+/* ==========================================
+   INFORMACIÓN
+========================================== */
+
+.card-body p{
+
+    margin:8px 0;
+
+    color:var(--color-texto-secundario);
+
+    font-size:13px;
+
+    line-height:1.6;
+}
+
+
+.card-body strong{
+
+    color:var(--color-texto);
+
+    font-weight:700;
+}
+
+
+.card-body .descripcion{
+
+    margin-top:16px;
+
+    padding-top:15px;
+
+    border-top:1px solid var(--color-borde-suave);
+
+    color:var(--color-texto-suave);
+}
+
+
+/* ==========================================
+   ACCIONES
+========================================== */
+
+.dashboard-docente .acciones{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+
+    margin-top:25px;
+}
+
+
+.btn-detalle,
+.btn-estudiantes{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-height:40px;
+
+    padding:9px 16px;
+
+    border-radius:var(--radio);
+
+    font-family:var(--fuente-principal);
+
+    font-size:13px;
+
+    font-weight:600;
+
+    line-height:1.2;
+
+    text-decoration:none;
+
+    transition:
+        background var(--transicion-rapida),
+        border-color var(--transicion-rapida),
+        color var(--transicion-rapida),
+        transform var(--transicion-rapida);
+}
+
+
+/* ==========================================
+   DETALLE
+========================================== */
+
+.btn-detalle{
+
+    background:var(--color-primario);
+
+    color:#fff;
+
+    border:1px solid var(--color-primario);
+}
+
+
+.btn-detalle:hover{
+
+    background:var(--color-primario-hover);
+
+    border-color:var(--color-primario-hover);
+
+    color:#fff;
+
+    transform:translateY(-1px);
+}
+
+
+/* ==========================================
+   ESTUDIANTES
+========================================== */
+
+.btn-estudiantes{
+
+    background:#fff;
+
+    color:var(--color-primario);
+
+    border:1px solid var(--color-primario);
+}
+
+
+.btn-estudiantes:hover{
+
+    background:var(--color-primario);
+
+    color:#fff;
+
+    transform:translateY(-1px);
+}
+
+
+/* ==========================================
+   SIN REGISTROS
+========================================== */
+
+.sin-registros{
+
+    grid-column:1 / -1;
+
+    padding:50px 30px;
+
+    text-align:center;
+
+    background:var(--color-card);
+
+    border:1px dashed #CDD3DE;
+
+    border-radius:var(--radio-mediano);
+
+    box-shadow:var(--sombra-suave);
+}
+
+
+.sin-registros h3{
+
+    margin:0 0 8px;
+
+    color:var(--color-primario);
+
+    font-size:19px;
+
+    font-weight:700;
+}
+
+
+.sin-registros p{
+
+    margin:0;
+
+    color:var(--color-texto-suave);
+
+    font-size:13px;
+
+    line-height:1.6;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:800px){
+
+    .dashboard-docente{
+
+        padding:35px 25px 50px;
+    }
+
+
+    .lista-semilleros{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+}
+
+
+@media(max-width:650px){
+
+    .dashboard-docente{
+
+        padding:30px 20px 45px;
+    }
+
+
+    .dashboard-docente h1{
+
+        font-size:28px;
+    }
+
+
+    .dashboard-docente .subtitulo{
+
+        font-size:13px;
+    }
+
+
+    .dashboard-docente .estadisticas{
+
+        grid-template-columns:1fr;
+    }
+
+
+    .lista-semilleros{
+
+        grid-template-columns:1fr;
+    }
+}
+
+
+@media(max-width:480px){
+
+    .dashboard-docente{
+
+        padding:25px 15px 40px;
+    }
+
+
+    .dashboard-docente h1{
+
+        font-size:24px;
+    }
+
+
+    .dashboard-docente .stat-card{
+
+        min-height:115px;
+    }
+
+
+    .card-semillero{
+
+        padding:20px;
+    }
+
+
+    .dashboard-docente .acciones{
+
+        flex-direction:column;
+
+        align-items:stretch;
+    }
+
+
+    .btn-detalle,
+    .btn-estudiantes{
+
+        width:100%;
+    }
+}

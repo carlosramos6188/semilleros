@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+Notificaciones
+{% endblock %}
+
+{% block estilos %}
+
+<style>
+
+.contenedor-notificaciones {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.encabezado-notificaciones {
+    margin-bottom: 30px;
+}
+
+.encabezado-notificaciones h1 {
+    color: var(--color-primario);
+    margin-bottom: 8px;
+}
+
+.encabezado-notificaciones p {
+    color: var(--color-texto-suave);
+}
+
+.lista-notificaciones {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.notificacion {
+    background: var(--color-card);
+    border: 1px solid var(--color-borde-suave);
+    border-left: 5px solid var(--color-primario);
+    border-radius: var(--radio);
+    padding: 20px;
+    box-shadow: var(--sombra-card);
+}
+
+.notificacion.no-leida {
+    background: #f5f7ff;
+    border-left-color: var(--color-secundario);
+}
+
+.notificacion h3 {
+    color: var(--color-texto);
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.notificacion p {
+    color: var(--color-texto-secundario);
+    line-height: 1.5;
+    margin: 0 0 8px;
+}
+
+.notificacion-fecha {
+    color: var(--color-texto-suave);
+    font-size: 12px;
+}
+
+.badge-no-leida {
+    display: inline-block;
+    background: var(--color-secundario);
+    color: white;
+    padding: 4px 9px;
+    border-radius: var(--radio-redondo);
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.btn-leer {
+    display: inline-block;
+    margin-top: 12px;
+    background: transparent;
+    color: var(--color-primario);
+    border: 1px solid var(--color-primario);
+    padding: 8px 12px;
+    border-radius: var(--radio-pequeno);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.btn-leer:hover {
+    background: var(--color-primario);
+    color: white;
+}
+
+.sin-notificaciones {
+    background: var(--color-card);
+    border: 1px dashed var(--color-borde);
+    border-radius: var(--radio);
+    padding: 50px 20px;
+    text-align: center;
+    color: var(--color-texto-suave);
+}
+
+.btn-volver {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 18px;
+    background: var(--color-primario);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--radio-pequeno);
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block contenido %}
+
+<div class="contenedor-notificaciones">
+
+    <div class="encabezado-notificaciones">
+
+        <h1>🔔 Notificaciones</h1>
+
+        <p>
+            Consulta todas las notificaciones de tu cuenta.
+        </p>
+
+    </div>
+
+
+    <div class="lista-notificaciones">
+
+        {% for notificacion in notificaciones %}
+
+            <div class="notificacion {% if notificacion.leida == False %}no-leida{% endif %}">
+
+                {% if notificacion.leida == False %}
+
+                    <span class="badge-no-leida">
+                        Nueva
+                    </span>
+
+                {% endif %}
+
+
+                <h3>
+                    {{ notificacion.titulo }}
+                </h3>
+
+
+                <p>
+                    {{ notificacion.mensaje }}
+                </p>
+
+
+                <div class="notificacion-fecha">
+
+                    {{ notificacion.fecha_creacion|date:"d/m/Y H:i" }}
+
+                </div>
+
+
+                {% if notificacion.leida == False %}
+
+                    <a
+                        href="{% url 'marcar_notificacion_leida' notificacion.id_notificacion %}"
+                        class="btn-leer"
+                    >
+                        Marcar como leída
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <div class="sin-notificaciones">
+
+                <h3>No tienes notificaciones</h3>
+
+                <p>
+                    Cuando recibas una notificación aparecerá aquí.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <a
+        href="{% url 'dashboard' %}"
+        class="btn-volver"
+    >
+        Volver al inicio
+    </a>
+
+</div>
+
+{% endblock %}

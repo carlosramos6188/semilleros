@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Error</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+}
+
+.box {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 10px;
+    width: 400px;
+    text-align: center;
+}
+
+h2 {
+    color: #ef4444;
+}
+
+p {
+    margin: 10px 0;
+}
+
+a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 15px;
+    background: #3b82f6;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>⚠ Error</h2>
+
+    {% for m in mensaje %}
+        <p>{{ m }}</p>
+    {% endfor %}
+
+    <a href="/solicitudes/gestionar/">Volver</a>
+
+</div>
+
+</body>
+</html>

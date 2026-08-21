@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+Reporte de Estudiantes por Semillero
+{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/reportes.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div class="contenedor-reporte">
+
+    <!-- ENCABEZADO -->
+
+    <div class="encabezado-reporte">
+
+        <span class="etiqueta-seccion">
+            Reportes académicos
+        </span>
+
+        <h1>
+            Estudiantes por Semillero
+        </h1>
+
+        <p>
+            Consulta la cantidad de estudiantes aprobados
+            en cada semillero de investigación.
+        </p>
+
+    </div>
+
+
+    <!-- BUSCADOR -->
+
+    <div class="panel-busqueda">
+
+        <label for="buscarSemillero">
+            Buscar semillero
+        </label>
+
+        <input
+            type="text"
+            id="buscarSemillero"
+            placeholder="Nombre, facultad o programa..."
+            autocomplete="off"
+        >
+
+    </div>
+
+
+    <!-- TABLA -->
+
+    <div class="tabla-reporte">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Semillero</th>
+
+                    <th>Facultad</th>
+
+                    <th>Programa</th>
+
+                    <th>Docente</th>
+
+                    <th>Estudiantes aprobados</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="tablaSemilleros">
+
+                {% for semillero in semilleros %}
+
+                <tr class="fila-semillero">
+
+                    <td class="dato-principal">
+                        {{ semillero.nombre }}
+                    </td>
+
+                    <td>
+                        {{ semillero.programa.facultad.nombre }}
+                    </td>
+
+                    <td>
+                        {{ semillero.programa.nombre }}
+                    </td>
+
+                    <td>
+                        {% if semillero.docente_principal_nombre %}
+                            {{ semillero.docente_principal_nombre }}
+                        {% else %}
+                            <span class="texto-vacio">
+                                No asignado
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+
+                        <span class="cantidad-estudiantes">
+                            {{ semillero.total_estudiantes }}
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td
+                        colspan="5"
+                        class="sin-registros-reporte"
+                    >
+                        No existen semilleros registrados.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- ACCIONES -->
+
+    <div class="botones-reportes">
+
+        <a
+            href="{% url 'exportar_pdf_estudiantes' %}"
+            class="btn-pdf"
+        >
+            Exportar PDF
+        </a>
+
+        <a
+            href="{% url 'exportar_excel_estudiantes' %}"
+            class="btn-excel"
+        >
+            Exportar Excel
+        </a>
+
+        <a
+            href="{% url 'reportes' %}"
+            class="btn-volver"
+        >
+            Volver a reportes
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- BUSCADOR -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const buscador = document.getElementById("buscarSemillero");
+
+    const filas = document.querySelectorAll(".fila-semillero");
+
+    buscador.addEventListener("input", function () {
+
+        const texto = this.value
+            .toLowerCase()
+            .trim();
+
+        filas.forEach(function (fila) {
+
+            const contenido =
+                fila.textContent.toLowerCase();
+
+            if (contenido.includes(texto)) {
+
+                fila.style.display = "";
+
+            } else {
+
+                fila.style.display = "none";
+
+            }
+
+        });
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

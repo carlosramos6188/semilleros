@@ -1,0 +1,266 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+{{ titulo }}
+{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/form_convocatoria.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div class="contenedor-formulario">
+
+    <!-- ==========================================
+         ENCABEZADO
+    =========================================== -->
+
+    <div class="formulario-encabezado">
+
+        <span class="etiqueta-seccion">
+            Gestión académica
+        </span>
+
+        <h1>
+            {{ titulo }}
+        </h1>
+
+        <p>
+            Configura la información y el periodo de vigencia
+            de la convocatoria de investigación.
+        </p>
+
+    </div>
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <!-- ==========================================
+             ERRORES GENERALES
+        =========================================== -->
+
+        {% if form.non_field_errors %}
+
+            <div class="errores">
+
+                <strong>
+                    No fue posible completar el formulario.
+                </strong>
+
+                {{ form.non_field_errors }}
+
+            </div>
+
+        {% endif %}
+
+
+        {% if form.errors %}
+
+            <div class="errores resumen-errores">
+
+                <strong>
+                    Revisa los campos marcados antes de continuar.
+                </strong>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- ==========================================
+             INFORMACIÓN DE LA CONVOCATORIA
+        =========================================== -->
+
+        <div class="grupo-formulario">
+
+            <h2>Información de la convocatoria</h2>
+
+
+            <div class="campo">
+
+                <label for="{{ form.nombre.id_for_label }}">
+                    Nombre de la convocatoria
+                </label>
+
+                {{ form.nombre }}
+
+                {% if form.nombre.errors %}
+
+                    <div class="error-campo">
+                        {{ form.nombre.errors }}
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="grid-campos">
+
+                <div class="campo">
+
+                    <label for="{{ form.periodo_academico.id_for_label }}">
+                        Periodo académico
+                    </label>
+
+                    {{ form.periodo_academico }}
+
+                    {% if form.periodo_academico.errors %}
+
+                        <div class="error-campo">
+                            {{ form.periodo_academico.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="{{ form.tipo_convocatoria.id_for_label }}">
+                        Tipo de convocatoria
+                    </label>
+
+                    {{ form.tipo_convocatoria }}
+
+                    {% if form.tipo_convocatoria.errors %}
+
+                        <div class="error-campo">
+                            {{ form.tipo_convocatoria.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================
+             VIGENCIA
+        =========================================== -->
+
+        <div class="grupo-formulario">
+
+            <h2>Periodo de vigencia</h2>
+
+
+            <div class="grid-campos">
+
+                <div class="campo">
+
+                    <label for="{{ form.fecha_inicio.id_for_label }}">
+                        Fecha de inicio
+                    </label>
+
+                    {{ form.fecha_inicio }}
+
+                    {% if form.fecha_inicio.errors %}
+
+                        <div class="error-campo">
+                            {{ form.fecha_inicio.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="{{ form.fecha_fin.id_for_label }}">
+                        Fecha de cierre
+                    </label>
+
+                    {{ form.fecha_fin }}
+
+                    {% if form.fecha_fin.errors %}
+
+                        <div class="error-campo">
+                            {{ form.fecha_fin.errors }}
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================
+             ESTADO
+        =========================================== -->
+
+        <div class="grupo-formulario">
+
+            <h2>Estado de la convocatoria</h2>
+
+
+            <div class="campo checkbox">
+
+                <label for="{{ form.activa.id_for_label }}">
+
+                    {{ form.activa }}
+
+                    <span>
+                        Convocatoria activa
+                    </span>
+
+                </label>
+
+                <p class="ayuda-campo">
+                    Una convocatoria activa puede estar disponible
+                    para los procesos de inscripción definidos por SIGES.
+                </p>
+
+                {% if form.activa.errors %}
+
+                    <div class="error-campo">
+                        {{ form.activa.errors }}
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================
+             BOTONES
+        =========================================== -->
+
+        <div class="botones">
+
+            <a
+                href="{% url 'administrar_convocatorias' %}"
+                class="btn-cancelar"
+            >
+                Cancelar
+            </a>
+
+
+            <button
+                type="submit"
+                class="btn-guardar"
+            >
+                Guardar convocatoria
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,518 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+Mi Perfil
+{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/perfil.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div class="perfil-container">
+
+    <!-- ENCABEZADO -->
+
+    <div class="perfil-header">
+
+        <div>
+            <span class="etiqueta-seccion">
+                Cuenta de usuario
+            </span>
+
+            <h1>
+                Mi Perfil
+            </h1>
+
+            <p>
+                Consulta tu información y actividad dentro del
+                Sistema de Gestión de Semilleros.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- INFORMACIÓN DEL USUARIO -->
+
+    <div class="perfil-card">
+
+        <div class="dato">
+
+            <span class="dato-icono">
+                👤
+            </span>
+
+            <div>
+                <strong>
+                    Usuario
+                </strong>
+
+                <p>
+                    {{ request.user.get_full_name }}
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="dato">
+
+            <span class="dato-icono">
+                ✉
+            </span>
+
+            <div>
+                <strong>
+                    Correo electrónico
+                </strong>
+
+                <p>
+                    {{ request.user.correo|default:"No registrado" }}
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="dato">
+
+            <span class="dato-icono">
+                🛡
+            </span>
+
+            <div>
+                <strong>
+                    Rol
+                </strong>
+
+                <p>
+                    {{ request.user.rol_fk.nombre }}
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         ESTUDIANTE
+    =========================================== -->
+
+    {% if request.user.rol == "estudiante" %}
+
+        <div class="seccion">
+
+            <div class="seccion-header">
+
+                <div>
+                    <h2>
+                        Resumen de solicitudes
+                    </h2>
+
+                    <p>
+                        Estado de tus solicitudes de inscripción
+                        a semilleros.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="estadisticas">
+
+                <div class="stat-card">
+
+                    <span class="stat-numero">
+                        {{ total }}
+                    </span>
+
+                    <span class="stat-label">
+                        Solicitudes
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-numero">
+                        {{ aprobadas }}
+                    </span>
+
+                    <span class="stat-label">
+                        Aprobadas
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-numero">
+                        {{ pendientes }}
+                    </span>
+
+                    <span class="stat-label">
+                        Pendientes
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-numero">
+                        {{ rechazadas }}
+                    </span>
+
+                    <span class="stat-label">
+                        Rechazadas
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="seccion">
+
+            <div class="seccion-header">
+
+                <div>
+
+                    <h2>
+                        Mis solicitudes
+                    </h2>
+
+                    <p>
+                        Consulta el estado de tus inscripciones.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            {% if inscripciones %}
+
+                <div class="solicitudes">
+
+                    {% for inscripcion in inscripciones %}
+
+                        <div class="solicitud-card">
+
+                            <div class="solicitud-header">
+
+                                <h3>
+                                    {{ inscripcion.semillero.nombre }}
+                                </h3>
+
+                                {% if inscripcion.estado.nombre == "Pendiente" %}
+
+                                    <span class="estado pendiente">
+                                        ⏳ Pendiente
+                                    </span>
+
+                                {% elif inscripcion.estado.nombre == "Aprobada por coordinador" %}
+
+                                    <span class="estado aprobado">
+                                        ✓ Aprobado
+                                    </span>
+
+                                    <a
+                                        href="{% url 'oficializar_inscripcion' inscripcion.id_inscripcion %}"
+                                        class="btn-oficializar"
+                                    >
+                                        Oficializar inscripción
+                                    </a>
+
+                                {% else %}
+
+                                    <span class="estado rechazado">
+                                        ✕ Rechazado
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <div class="solicitud-datos">
+
+                                <p>
+                                    <strong>Facultad:</strong>
+                                    {{ inscripcion.semillero.programa.facultad.nombre }}
+                                </p>
+
+                                <p>
+                                    <strong>Programa:</strong>
+                                    {{ inscripcion.semillero.programa.nombre }}
+                                </p>
+
+                                <p>
+                                    <strong>Fecha de solicitud:</strong>
+                                    {{ inscripcion.fecha_solicitud|date:"d/m/Y H:i" }}
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="sin-solicitudes">
+
+                    <div class="sin-icono">
+                        📋
+                    </div>
+
+                    <h3>
+                        No tienes solicitudes
+                    </h3>
+
+                    <p>
+                        Aún no has realizado ninguna inscripción
+                        a un semillero.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+    <!-- ==========================================
+         DOCENTE
+    =========================================== -->
+
+    {% elif request.user.rol == "docente" %}
+
+        <div class="seccion">
+
+            <div class="seccion-header">
+
+                <div>
+
+                    <h2>
+                        Resumen académico
+                    </h2>
+
+                    <p>
+                        Información de los semilleros bajo tu responsabilidad.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="estadisticas">
+
+                <div class="stat-card">
+
+                    <span class="stat-numero">
+                        {{ total_semilleros }}
+                    </span>
+
+                    <span class="stat-label">
+                        Semilleros asignados
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-numero">
+                        {{ total_estudiantes }}
+                    </span>
+
+                    <span class="stat-label">
+                        Estudiantes a cargo
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="seccion">
+
+            <div class="seccion-header">
+
+                <div>
+
+                    <h2>
+                        Mis semilleros
+                    </h2>
+
+                    <p>
+                        Semilleros de investigación asociados a tu perfil.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="solicitudes">
+
+                {% for semillero in semilleros %}
+
+                    <div class="solicitud-card">
+
+                        <div class="solicitud-header">
+
+                            <h3>
+                                {{ semillero.nombre }}
+                            </h3>
+
+                        </div>
+
+                        <div class="solicitud-datos">
+
+                            <p>
+                                <strong>Facultad:</strong>
+                                {{ semillero.programa.facultad.nombre }}
+                            </p>
+
+                            <p>
+                                <strong>Programa:</strong>
+                                {{ semillero.programa.nombre }}
+                            </p>
+
+                            <p>
+                                <strong>Línea de investigación:</strong>
+                                {{ semillero.linea_investigacion }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <div class="sin-solicitudes">
+
+                        <div class="sin-icono">
+                            🔬
+                        </div>
+
+                        <h3>
+                            No tienes semilleros asignados
+                        </h3>
+
+                        <p>
+                            Actualmente no existen semilleros asociados
+                            a tu perfil.
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+    <!-- ==========================================
+         COORDINADOR
+    =========================================== -->
+
+    {% elif request.user.rol == "coordinador" %}
+
+        <div class="seccion">
+
+            <div class="seccion-header">
+
+                <div>
+
+                    <h2>
+                        Resumen del sistema
+                    </h2>
+
+                    <p>
+                        Información general de la plataforma SIGES.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="estadisticas">
+
+                <div class="stat-card">
+
+                    <span class="stat-numero">
+                        {{ total_usuarios }}
+                    </span>
+
+                    <span class="stat-label">
+                        Usuarios
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-numero">
+                        {{ total_docentes }}
+                    </span>
+
+                    <span class="stat-label">
+                        Docentes
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-numero">
+                        {{ total_estudiantes }}
+                    </span>
+
+                    <span class="stat-label">
+                        Estudiantes
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-numero">
+                        {{ total_semilleros }}
+                    </span>
+
+                    <span class="stat-label">
+                        Semilleros
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

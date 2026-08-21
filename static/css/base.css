@@ -1,0 +1,995 @@
+/* ==========================================
+   SIGES
+   ESTILOS BASE
+   Sistema Integral de Gestión de Semilleros
+   Corporación Universitaria Americana
+========================================== */
+
+
+/* ==========================================
+   IMPORTACIONES
+========================================== */
+
+@import url("variables.css");
+@import url("componentes.css");
+@import url("tablas.css");
+@import url("botones.css");
+
+
+/* ==========================================
+   RESET GLOBAL
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+html{
+
+    scroll-behavior:smooth;
+
+    font-size:16px;
+}
+
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    font-family:var(--fuente-principal);
+
+    background:var(--color-fondo);
+
+    color:var(--color-texto);
+
+    line-height:1.5;
+}
+
+
+/* ==========================================
+   ELEMENTOS GENERALES
+========================================== */
+
+img{
+
+    max-width:100%;
+
+    height:auto;
+}
+
+
+button,
+input,
+select,
+textarea{
+
+    font-family:inherit;
+}
+
+
+a{
+
+    color:inherit;
+}
+
+
+/* ==========================================
+   SELECCIÓN DE TEXTO
+========================================== */
+
+::selection{
+
+    background:var(--color-primario);
+
+    color:var(--color-texto-inverso);
+}
+
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+::-webkit-scrollbar{
+
+    width:9px;
+
+    height:9px;
+}
+
+
+::-webkit-scrollbar-track{
+
+    background:var(--color-fondo-secundario);
+}
+
+
+::-webkit-scrollbar-thumb{
+
+    background:#C7CBD5;
+
+    border-radius:var(--radio-redondo);
+}
+
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:var(--color-primario);
+}
+
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.navbar{
+
+    width:100%;
+
+    min-height:78px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:30px;
+
+    padding:12px 35px;
+
+    background:var(--color-card);
+
+    border-bottom:1px solid var(--color-borde-suave);
+
+    box-shadow:var(--sombra-suave);
+
+    position:relative;
+
+    z-index:var(--z-navbar);
+}
+
+
+/* ==========================================
+   LOGO
+========================================== */
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    flex-shrink:0;
+}
+
+
+.logo a{
+
+    display:flex;
+
+    align-items:center;
+}
+
+
+.logo-img{
+
+    display:block;
+
+    width:auto;
+
+    height:54px;
+
+    object-fit:contain;
+
+    transition:opacity var(--transicion-rapida);
+}
+
+
+.logo a:hover .logo-img{
+
+    opacity:.85;
+}
+
+
+/* ==========================================
+   MENÚ
+========================================== */
+
+.menu{
+
+    flex:1;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:3px;
+
+    flex-wrap:wrap;
+}
+
+
+.menu a{
+
+    position:relative;
+
+    padding:10px 13px;
+
+    color:var(--color-texto-secundario);
+
+    font-size:13px;
+
+    font-weight:600;
+
+    text-decoration:none;
+
+    white-space:nowrap;
+
+    border-radius:var(--radio-pequeno);
+
+    transition:
+        color var(--transicion-rapida),
+        background var(--transicion-rapida);
+}
+
+
+.menu a:hover{
+
+    color:var(--color-primario);
+
+    background:rgba(19,0,253,.05);
+}
+
+
+.menu a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:13px;
+
+    right:13px;
+
+    bottom:4px;
+
+    height:2px;
+
+    background:var(--color-dorado);
+
+    border-radius:var(--radio-redondo);
+
+    transform:scaleX(0);
+
+    transform-origin:center;
+
+    transition:transform var(--transicion-rapida);
+}
+
+
+.menu a:hover::after{
+
+    transform:scaleX(1);
+}
+
+
+/* ==========================================
+   USUARIO
+========================================== */
+
+.usuario{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    flex-shrink:0;
+}
+
+
+.usuario-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:flex-end;
+
+    gap:2px;
+
+    text-align:right;
+}
+
+
+.usuario-info strong{
+
+    max-width:180px;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+    white-space:nowrap;
+
+    color:var(--color-texto);
+
+    font-size:13px;
+
+    font-weight:700;
+}
+
+
+.usuario-info span{
+
+    color:var(--color-texto-suave);
+
+    font-size:11px;
+
+    font-weight:500;
+
+    text-transform:capitalize;
+}
+
+
+.usuario-acciones{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+}
+
+
+.usuario-acciones form{
+
+    margin:0;
+}
+
+
+.usuario-acciones .btn{
+
+    min-height:36px;
+
+    padding:8px 12px;
+
+    font-size:12px;
+
+    border-radius:var(--radio-pequeno);
+}
+
+
+/* ==========================================
+   CONTENIDO PRINCIPAL
+========================================== */
+
+.contenido-principal{
+
+    flex:1;
+
+    width:100%;
+
+    max-width:var(--ancho-contenedor);
+
+    margin:0 auto;
+
+    padding:35px 30px 50px;
+}
+
+
+/* ==========================================
+   TÍTULOS GENERALES
+========================================== */
+
+.contenido-principal h1{
+
+    color:var(--color-primario);
+
+    font-size:30px;
+
+    font-weight:700;
+
+    line-height:1.25;
+
+    display:inline-block;
+
+    padding-bottom:10px;
+
+    margin-bottom:25px;
+
+    border-bottom:3px solid var(--color-dorado);
+}
+
+
+.contenido-principal h2{
+
+    color:var(--color-texto);
+
+    font-size:23px;
+
+    font-weight:700;
+
+    margin-bottom:15px;
+}
+
+
+.contenido-principal h3{
+
+    color:var(--color-texto);
+
+    font-size:18px;
+
+    font-weight:700;
+
+    margin-bottom:12px;
+}
+
+
+/* ==========================================
+   TEXTOS GENERALES
+========================================== */
+
+.contenido-principal p{
+
+    color:var(--color-texto-secundario);
+
+    line-height:1.6;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.footer-siges{
+
+    width:100%;
+
+    margin-top:auto;
+
+    background:#111A3A;
+
+    color:#D9DDEC;
+
+    border-top:3px solid var(--color-dorado);
+}
+
+
+/* ==========================================
+   CONTENIDO DEL FOOTER
+========================================== */
+
+.footer-contenido{
+
+    width:100%;
+
+    max-width:var(--ancho-contenedor);
+
+    margin:0 auto;
+
+    padding:45px 35px 35px;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:40px;
+}
+
+
+/* ==========================================
+   COLUMNAS
+========================================== */
+
+.footer-columna{
+
+    min-width:0;
+}
+
+
+.footer-columna h4{
+
+    margin:0 0 17px;
+
+    color:#fff;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.5px;
+}
+
+
+.footer-columna h4::after{
+
+    content:"";
+
+    display:block;
+
+    width:30px;
+
+    height:2px;
+
+    margin-top:8px;
+
+    background:var(--color-dorado);
+
+    border-radius:var(--radio-redondo);
+}
+
+
+.footer-columna p{
+
+    margin:7px 0;
+
+    color:#B9C0D3;
+
+    font-size:12px;
+
+    line-height:1.6;
+}
+
+
+.footer-columna strong{
+
+    color:#E7EAF2;
+
+    font-weight:600;
+}
+
+
+/* ==========================================
+   MARCA SIGES
+========================================== */
+
+.footer-marca-linea{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+    padding:20px 25px;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+    color:#AEB6CC;
+
+    font-size:12px;
+
+    text-align:center;
+}
+
+
+.footer-marca-linea strong{
+
+    color:#fff;
+
+    font-size:14px;
+
+    font-weight:800;
+
+    letter-spacing:.5px;
+}
+
+
+.footer-marca-linea span{
+
+    color:#AEB6CC;
+}
+
+
+/* ==========================================
+   COPYRIGHT
+========================================== */
+
+.footer-copy{
+
+    padding:15px 25px;
+
+    background:rgba(0,0,0,.15);
+
+    border-top:1px solid rgba(255,255,255,.05);
+
+    text-align:center;
+}
+
+
+.footer-copy p{
+
+    margin:0;
+
+    color:#8F98B0;
+
+    font-size:11px;
+
+    line-height:1.5;
+}
+
+
+/* ==========================================
+   TOASTS / NOTIFICACIONES
+========================================== */
+
+#toast-container{
+
+    position:fixed;
+
+    top:20px;
+
+    right:20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+    z-index:var(--z-notificacion);
+}
+
+
+.toast{
+
+    min-width:320px;
+
+    max-width:420px;
+
+    padding:15px 18px;
+
+    border-radius:var(--radio);
+
+    color:#fff;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    box-shadow:var(--sombra-media);
+
+    animation:slideIn .35s ease;
+}
+
+
+.toast.success{
+
+    background:var(--color-exito);
+}
+
+
+.toast.error{
+
+    background:var(--color-peligro);
+}
+
+
+.toast.warning{
+
+    background:var(--color-advertencia);
+
+    color:#3F3200;
+}
+
+
+.toast.info{
+
+    background:var(--color-secundario);
+}
+
+
+@keyframes slideIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(60px);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+    }
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   TABLETS GRANDES
+========================================== */
+
+@media(max-width:1200px){
+
+    .navbar{
+
+        gap:18px;
+
+        padding:12px 25px;
+    }
+
+
+    .menu a{
+
+        padding:9px 9px;
+
+        font-size:12px;
+    }
+
+
+    .usuario{
+
+        gap:10px;
+    }
+
+
+    .usuario-info{
+
+        display:none;
+    }
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   TABLETS
+========================================== */
+
+@media(max-width:950px){
+
+    .navbar{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+        padding:15px 20px;
+    }
+
+
+    .logo{
+
+        width:100%;
+
+        justify-content:center;
+    }
+
+
+    .menu{
+
+        order:2;
+
+        width:100%;
+    }
+
+
+    .usuario{
+
+        order:3;
+
+        width:100%;
+
+        justify-content:center;
+    }
+
+
+    .usuario-info{
+
+        display:flex;
+
+        align-items:center;
+
+        text-align:center;
+    }
+
+
+    .footer-contenido{
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+        gap:30px;
+    }
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   MÓVILES
+========================================== */
+
+@media(max-width:600px){
+
+    .navbar{
+
+        padding:15px;
+    }
+
+
+    .logo-img{
+
+        height:48px;
+    }
+
+
+    .menu{
+
+        gap:4px;
+    }
+
+
+    .menu a{
+
+        padding:8px 9px;
+
+        font-size:11px;
+    }
+
+
+    .menu a::after{
+
+        display:none;
+    }
+
+
+    .usuario{
+
+        flex-direction:column;
+
+        gap:10px;
+    }
+
+
+    .usuario-acciones{
+
+        width:100%;
+
+        justify-content:center;
+    }
+
+
+    .usuario-acciones .btn{
+
+        min-height:38px;
+
+        padding:8px 12px;
+    }
+
+
+    .contenido-principal{
+
+        padding:25px 15px 40px;
+    }
+
+
+    .contenido-principal h1{
+
+        font-size:24px;
+    }
+
+
+    .contenido-principal h2{
+
+        font-size:20px;
+    }
+
+
+    .footer-contenido{
+
+        grid-template-columns:1fr;
+
+        gap:25px;
+
+        padding:35px 20px 25px;
+    }
+
+
+    .footer-columna{
+
+        text-align:center;
+    }
+
+
+    .footer-columna h4::after{
+
+        margin-left:auto;
+
+        margin-right:auto;
+    }
+
+
+    .footer-marca-linea{
+
+        flex-direction:column;
+
+        gap:4px;
+
+        padding:18px 20px;
+    }
+
+
+    .footer-copy{
+
+        padding:14px 15px;
+    }
+
+
+    #toast-container{
+
+        top:15px;
+
+        right:15px;
+
+        left:15px;
+    }
+
+
+    .toast{
+
+        min-width:0;
+
+        width:100%;
+
+        max-width:none;
+    }
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   TELÉFONOS PEQUEÑOS
+========================================== */
+
+@media(max-width:400px){
+
+    .menu{
+
+        display:grid;
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+        width:100%;
+    }
+
+
+    .menu a{
+
+        text-align:center;
+
+        border:1px solid var(--color-borde-suave);
+    }
+
+
+    .usuario-acciones{
+
+        flex-direction:column;
+
+        width:100%;
+    }
+
+
+    .usuario-acciones .btn{
+
+        width:100%;
+
+        justify-content:center;
+    }
+}

@@ -1,0 +1,415 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+Dashboard Coordinador
+{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/dashboard_coordinador.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-admin">
+
+    <!-- ===========================
+         ENCABEZADO
+    ============================ -->
+
+    <h1>Panel del Coordinador</h1>
+
+    <p class="subtitulo">
+        Bienvenido
+        <strong>
+            {{ request.user.nombres }} {{ request.user.apellidos }}
+        </strong>.
+        Desde este panel puedes administrar el Sistema Integral de Gestión
+        de Semilleros (SIGES).
+    </p>
+
+
+    <!-- ===========================
+         ESTADÍSTICAS
+    ============================ -->
+
+    <div class="estadisticas">
+
+        <div class="stat-card">
+            <h2>{{ total_semilleros }}</h2>
+            <p>Semilleros</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ total_usuarios }}</h2>
+            <p>Usuarios</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ total_solicitudes }}</h2>
+            <p>Solicitudes</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ pendientes }}</h2>
+            <p>Pendientes</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ aprobadas }}</h2>
+            <p>Aprobadas</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ rechazadas }}</h2>
+            <p>Rechazadas</p>
+        </div>
+
+    </div>
+
+
+    <!-- ===========================
+         DOCUMENTOS PENDIENTES
+    ============================ -->
+
+    <section class="seccion">
+
+        <h2>
+            Documentos pendientes de revisión
+        </h2>
+
+        {% if documentos_pendientes %}
+
+            <div class="actividad">
+
+                {% for inscripcion in documentos_pendientes %}
+
+                    <div class="actividad-item">
+
+                        <div class="actividad-info">
+
+                            <h3>
+                                {{ inscripcion.estudiante.usuario.get_full_name }}
+                            </h3>
+
+                            <p>
+                                Semillero:
+                                <strong>
+                                    {{ inscripcion.semillero.nombre }}
+                                </strong>
+                            </p>
+
+                            {% if inscripcion.convocatoria %}
+                                <p>
+                                    Convocatoria:
+                                    <strong>
+                                        {{ inscripcion.convocatoria }}
+                                    </strong>
+                                </p>
+                            {% endif %}
+
+                            {% if inscripcion.fecha_carga_documento %}
+
+                                <small>
+                                    Documento cargado:
+                                    {{ inscripcion.fecha_carga_documento|date:"d/m/Y H:i" }}
+                                </small>
+
+                            {% endif %}
+
+                            <div
+                                style="
+                                    margin-top: 15px;
+                                    display: flex;
+                                    gap: 10px;
+                                    flex-wrap: wrap;
+                                "
+                            >
+
+                                <!-- ===========================
+                                     VER DOCUMENTO
+                                ============================ -->
+
+                                {% if inscripcion.documento_firmado %}
+
+                                    <a
+                                        href="{{ inscripcion.documento_firmado.url }}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="btn-documento"
+                                    >
+                                        📄 Ver documento
+                                    </a>
+
+                                {% endif %}
+
+
+                                <!-- ===========================
+                                     APROBAR DOCUMENTO
+                                ============================ -->
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'aprobar_documento' inscripcion.id_inscripcion %}"
+                                >
+
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="btn-documento"
+                                        onclick="return confirm(
+                                            '¿Estás seguro de aprobar este documento?'
+                                        );"
+                                    >
+                                        ✓ Aprobar
+                                    </button>
+
+                                </form>
+
+
+                                <!-- ===========================
+                                     RECHAZAR DOCUMENTO
+                                ============================ -->
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'rechazar_documento' inscripcion.id_inscripcion %}"
+                                    style="
+                                        display: flex;
+                                        gap: 10px;
+                                        flex-wrap: wrap;
+                                        width: 100%;
+                                        margin-top: 10px;
+                                    "
+                                >
+
+                                    {% csrf_token %}
+
+                                    <textarea
+                                        name="observacion_documental"
+                                        placeholder="Escribe la observación para rechazar el documento..."
+                                        required
+                                        rows="3"
+                                        style="
+                                            width: 100%;
+                                            max-width: 600px;
+                                            padding: 10px;
+                                            border-radius: 8px;
+                                            border: 1px solid #ccc;
+                                            resize: vertical;
+                                        "
+                                    ></textarea>
+
+                                    <button
+                                        type="submit"
+                                        class="btn-documento"
+                                        onclick="return confirm(
+                                            '¿Estás seguro de rechazar este documento?'
+                                        );"
+                                    >
+                                        ✕ Rechazar
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="actividad-vacia">
+
+                <h3>
+                    No hay documentos pendientes
+                </h3>
+
+                <p>
+                    Actualmente no existen documentos firmados
+                    pendientes de revisión.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- ===========================
+         GRÁFICO
+    ============================ -->
+
+    <section class="seccion">
+
+        <h2>Solicitudes por estado</h2>
+
+        <div class="card">
+
+            <canvas id="graficoSolicitudes"></canvas>
+
+        </div>
+
+    </section>
+
+
+    <!-- ===========================
+         ACTIVIDAD RECIENTE
+    ============================ -->
+
+    <section class="seccion">
+
+        <h2>Actividad reciente</h2>
+
+        <div class="actividad">
+
+            {% for inscripcion in ultimas_inscripciones %}
+
+                <div class="actividad-item">
+
+                    <div class="actividad-info">
+
+                        <h3>
+                            {{ inscripcion.estudiante.usuario.get_full_name }}
+                        </h3>
+
+                        <p>
+                            Solicitud para ingresar al semillero
+                            <strong>
+                                {{ inscripcion.semillero.nombre }}
+                            </strong>
+                        </p>
+
+                        <small>
+
+                            {% if inscripcion.estado.nombre == "Pendiente" %}
+
+                                Pendiente
+
+                            {% elif inscripcion.estado.nombre == "Aprobada por coordinador" %}
+
+                                Aprobada
+
+                            {% else %}
+
+                                Rechazada
+
+                            {% endif %}
+
+                        </small>
+
+                        <br>
+
+                        <small>
+                            {{ inscripcion.fecha_solicitud|date:"d/m/Y H:i" }}
+                        </small>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="actividad-vacia">
+
+                    <h3>
+                        No existen actividades recientes
+                    </h3>
+
+                    <p>
+                        Las nuevas solicitudes de inscripción aparecerán aquí.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+
+const ctx = document.getElementById('graficoSolicitudes');
+
+new Chart(ctx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: [
+            'Pendientes',
+            'Aprobadas',
+            'Rechazadas'
+        ],
+
+        datasets: [{
+
+            label: 'Solicitudes',
+
+            data: {{ grafica_solicitudes|safe }},
+
+            backgroundColor: [
+                '#F9A825',
+                '#2E7D32',
+                '#D32F2F'
+            ],
+
+            borderRadius: 8,
+
+            borderWidth: 1
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+                display: false
+            }
+
+        },
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true,
+
+                ticks: {
+                    precision: 0
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,499 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+{{ titulo }}
+{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/form_usuario.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div class="contenedor-formulario">
+
+    <!-- ==========================================
+         ENCABEZADO
+    =========================================== -->
+
+    <div class="formulario-encabezado">
+
+        <span class="etiqueta-seccion">
+            Gestión del sistema
+        </span>
+
+        <h1>
+            {{ titulo }}
+        </h1>
+
+        <p>
+            Administra la información personal, los datos de acceso
+            y la información académica o laboral del usuario.
+        </p>
+
+    </div>
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <!-- ==========================================
+             INFORMACIÓN PERSONAL
+        =========================================== -->
+
+        <div class="grupo-formulario">
+
+            <h2>
+                Información personal
+            </h2>
+
+
+            <div class="grid-campos">
+
+                <div class="campo">
+
+                    <label for="{{ form.nombres.id_for_label }}">
+                        Nombres
+                    </label>
+
+                    {{ form.nombres }}
+
+                    {% if form.nombres.errors %}
+                        <div class="error-campo">
+                            {{ form.nombres.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="{{ form.apellidos.id_for_label }}">
+                        Apellidos
+                    </label>
+
+                    {{ form.apellidos }}
+
+                    {% if form.apellidos.errors %}
+                        <div class="error-campo">
+                            {{ form.apellidos.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="{{ form.correo.id_for_label }}">
+                        Correo electrónico
+                    </label>
+
+                    {{ form.correo }}
+
+                    {% if form.correo.errors %}
+                        <div class="error-campo">
+                            {{ form.correo.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="{{ form.telefono.id_for_label }}">
+                        Teléfono
+                    </label>
+
+                    {{ form.telefono }}
+
+                    {% if form.telefono.errors %}
+                        <div class="error-campo">
+                            {{ form.telefono.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="{{ form.tipo_documento.id_for_label }}">
+                        Tipo de documento
+                    </label>
+
+                    {{ form.tipo_documento }}
+
+                    {% if form.tipo_documento.errors %}
+                        <div class="error-campo">
+                            {{ form.tipo_documento.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="{{ form.documento.id_for_label }}">
+                        Documento
+                    </label>
+
+                    {{ form.documento }}
+
+                    {% if form.documento.errors %}
+                        <div class="error-campo">
+                            {{ form.documento.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================
+             ACCESO AL SISTEMA
+        =========================================== -->
+
+        <div class="grupo-formulario">
+
+            <h2>
+                Acceso al sistema
+            </h2>
+
+
+            <div class="grid-campos">
+
+                {% if texto_boton == "Guardar" %}
+
+                    <div class="campo">
+
+                        <label for="{{ form.password.id_for_label }}">
+                            Contraseña
+                        </label>
+
+                        {{ form.password }}
+
+                        {% if form.password.errors %}
+                            <div class="error-campo">
+                                {{ form.password.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                {% endif %}
+
+
+                <div class="campo">
+
+                    <label for="{{ form.rol_fk.id_for_label }}">
+                        Rol
+                    </label>
+
+                    {{ form.rol_fk }}
+
+                    {% if form.rol_fk.errors %}
+                        <div class="error-campo">
+                            {{ form.rol_fk.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==========================================
+             DATOS DE ESTUDIANTE
+        =========================================== -->
+
+        <fieldset
+            class="bloque-rol"
+            data-rol="Estudiante"
+        >
+
+            <legend>
+                Datos de estudiante
+            </legend>
+
+
+            <div class="grid-campos">
+
+                <div class="campo">
+
+                    <label for="{{ form.codigo_estudiantil.id_for_label }}">
+                        Código estudiantil
+                    </label>
+
+                    {{ form.codigo_estudiantil }}
+
+                    {% if form.codigo_estudiantil.errors %}
+                        <div class="error-campo">
+                            {{ form.codigo_estudiantil.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="{{ form.programa.id_for_label }}">
+                        Programa
+                    </label>
+
+                    {{ form.programa }}
+
+                    {% if form.programa.errors %}
+                        <div class="error-campo">
+                            {{ form.programa.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="{{ form.semestre.id_for_label }}">
+                        Semestre
+                    </label>
+
+                    {{ form.semestre }}
+
+                    {% if form.semestre.errors %}
+                        <div class="error-campo">
+                            {{ form.semestre.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="{{ form.promedio_acumulado.id_for_label }}">
+                        Promedio
+                    </label>
+
+                    {{ form.promedio_acumulado }}
+
+                    {% if form.promedio_acumulado.errors %}
+                        <div class="error-campo">
+                            {{ form.promedio_acumulado.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <div class="checks">
+
+                <div class="check">
+
+                    {{ form.matricula_activa }}
+
+                    <label for="{{ form.matricula_activa.id_for_label }}">
+                        Matrícula activa
+                    </label>
+
+                </div>
+
+
+                <div class="check">
+
+                    {{ form.proceso_disciplinario }}
+
+                    <label for="{{ form.proceso_disciplinario.id_for_label }}">
+                        Proceso disciplinario
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="{{ form.estado_academico.id_for_label }}">
+                    Estado académico
+                </label>
+
+                {{ form.estado_academico }}
+
+                {% if form.estado_academico.errors %}
+                    <div class="error-campo">
+                        {{ form.estado_academico.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+        </fieldset>
+
+
+        <!-- ==========================================
+             DATOS DE DOCENTE
+        =========================================== -->
+
+        <fieldset
+            class="bloque-rol"
+            data-rol="Docente"
+        >
+
+            <legend>
+                Datos de docente
+            </legend>
+
+
+            <div class="grid-campos">
+
+                <div class="campo">
+
+                    <label for="{{ form.programa_docente.id_for_label }}">
+                        Programa
+                    </label>
+
+                    {{ form.programa_docente }}
+
+                    {% if form.programa_docente.errors %}
+                        <div class="error-campo">
+                            {{ form.programa_docente.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="{{ form.tipo_docente.id_for_label }}">
+                        Tipo de vinculación
+                    </label>
+
+                    {{ form.tipo_docente }}
+
+                    {% if form.tipo_docente.errors %}
+                        <div class="error-campo">
+                            {{ form.tipo_docente.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </fieldset>
+
+
+        <!-- ==========================================
+             ERRORES GENERALES
+        =========================================== -->
+
+        {% if form.non_field_errors %}
+
+            <div class="errores">
+
+                {{ form.non_field_errors }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- ==========================================
+             BOTONES
+        =========================================== -->
+
+        <div class="botones">
+
+            <a
+                href="{% url 'administrar_usuarios' %}"
+                class="btn-cancelar"
+            >
+                Cancelar
+            </a>
+
+
+            <button
+                type="submit"
+                class="btn-guardar"
+            >
+                {{ texto_boton }}
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+
+// Muestra únicamente el bloque correspondiente
+// al rol seleccionado.
+
+const selectRol =
+    document.querySelector('[name="rol_fk"]');
+
+const bloques =
+    document.querySelectorAll(".bloque-rol");
+
+
+function actualizarBloques() {
+
+    const opcionSeleccionada =
+        selectRol.options[
+            selectRol.selectedIndex
+        ];
+
+    const rolTexto =
+        opcionSeleccionada
+            ? opcionSeleccionada.text.trim()
+            : "";
+
+
+    bloques.forEach(function (bloque) {
+
+        bloque.style.display =
+            bloque.dataset.rol === rolTexto
+                ? "block"
+                : "none";
+
+    });
+
+}
+
+
+if (selectRol) {
+
+    selectRol.addEventListener(
+        "change",
+        actualizarBloques
+    );
+
+    actualizarBloques();
+
+}
+
+</script>
+
+{% endblock %}

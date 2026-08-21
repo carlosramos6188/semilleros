@@ -1,0 +1,311 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/notificaciones.css' %}">
+
+<header class="navbar">
+
+    <!-- ==========================================
+         LOGO
+    =========================================== -->
+
+    <div class="logo">
+
+        {% if request.user.is_authenticated %}
+
+            {% if request.user.rol == "coordinador" %}
+
+                <a href="{% url 'dashboard_coordinador' %}">
+                    <img
+                        src="{% static 'img/logo_horizontal.png' %}"
+                        alt="Corporación Universitaria Americana"
+                        class="logo-img"
+                    >
+                </a>
+
+            {% elif request.user.rol == "docente" %}
+
+                <a href="{% url 'dashboard_docente' %}">
+                    <img
+                        src="{% static 'img/logo_horizontal.png' %}"
+                        alt="Corporación Universitaria Americana"
+                        class="logo-img"
+                    >
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'dashboard' %}">
+                    <img
+                        src="{% static 'img/logo_horizontal.png' %}"
+                        alt="Corporación Universitaria Americana"
+                        class="logo-img"
+                    >
+                </a>
+
+            {% endif %}
+
+        {% else %}
+
+            <img
+                src="{% static 'img/logo_horizontal.png' %}"
+                alt="Corporación Universitaria Americana"
+                class="logo-img"
+            >
+
+        {% endif %}
+
+    </div>
+
+
+    {% if request.user.is_authenticated %}
+
+        <!-- ==========================================
+             NAVEGACIÓN
+        =========================================== -->
+
+        <nav class="menu">
+
+            {% if request.user.rol == "coordinador" %}
+
+                <a href="{% url 'gestionar' %}">
+                    Solicitudes
+                </a>
+
+                <a href="{% url 'administrar_semilleros' %}">
+                    Semilleros
+                </a>
+
+                <a href="{% url 'administrar_convocatorias' %}">
+                    Convocatorias
+                </a>
+
+                <a href="{% url 'administrar_usuarios' %}">
+                    Usuarios
+                </a>
+
+                <a href="{% url 'reportes' %}">
+                    Reportes
+                </a>
+
+                <a href="{% url 'auditoria' %}">
+                    Auditoría
+                </a>
+
+            {% elif request.user.rol == "docente" %}
+
+                <a href="{% url 'reportes' %}">
+                    Mis reportes
+                </a>
+
+            {% endif %}
+
+        </nav>
+
+
+        <!-- ==========================================
+             INFORMACIÓN DEL USUARIO
+        =========================================== -->
+
+        <div class="usuario">
+
+            <div class="usuario-info">
+
+                <strong>
+                    {{ request.user.get_full_name }}
+                </strong>
+
+                <span>
+                    {{ request.user.rol_fk.nombre }}
+                </span>
+
+            </div>
+
+
+            <div class="usuario-acciones">
+
+                <!-- ==========================================
+                     NOTIFICACIONES
+                =========================================== -->
+
+                <div class="notificaciones-wrapper">
+
+                    <button
+                        type="button"
+                        class="btn-notificaciones"
+                        id="btnNotificaciones"
+                        aria-label="Notificaciones"
+                    >
+
+                        🔔
+
+                        {% if notificaciones_no_leidas > 0 %}
+                            <span class="contador-notificaciones">
+                                {{ notificaciones_no_leidas }}
+                            </span>
+                        {% endif %}
+
+                    </button>
+
+
+                    <div
+                        class="panel-notificaciones"
+                        id="panelNotificaciones"
+                    >
+
+                        <div class="notificaciones-header">
+
+                            <strong>
+                                Notificaciones
+                            </strong>
+
+                            {% if notificaciones_no_leidas > 0 %}
+                                <span>
+                                    {{ notificaciones_no_leidas }} nuevas
+                                </span>
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="notificaciones-lista">
+
+                            {% for notificacion in notificaciones_navbar %}
+
+                                <a
+                                    href="{% url 'marcar_notificacion_leida' notificacion.id_notificacion %}"
+                                    class="notificacion-item {% if notificacion.leida == False %}no-leida{% endif %}"
+                                >
+
+                                    <div class="notificacion-icono">
+                                        🔔
+                                    </div>
+
+                                    <div class="notificacion-texto">
+
+                                        <strong>
+                                            {{ notificacion.titulo }}
+                                        </strong>
+
+                                        <p>
+                                            {{ notificacion.mensaje }}
+                                        </p>
+
+                                        <small>
+                                            {{ notificacion.fecha_creacion|date:"d/m/Y H:i" }}
+                                        </small>
+
+                                        {% if notificacion.usuario_relacionado %}
+
+                                            <span class="notificacion-accion">
+                                                Revisar estudiante →
+                                            </span>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </a>
+
+                            {% empty %}
+
+                                <div class="sin-notificaciones-navbar">
+
+                                    <span>
+                                        🔔
+                                    </span>
+
+                                    <p>
+                                        No tienes notificaciones nuevas.
+                                    </p>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+
+                        <a
+                            href="{% url 'lista_notificaciones' %}"
+                            class="ver-todas-notificaciones"
+                        >
+                            Ver todas las notificaciones
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==========================================
+                     PERFIL
+                =========================================== -->
+
+                <a
+                    href="{% url 'perfil' %}"
+                    class="btn btn-outline-primary"
+                >
+                    Mi perfil
+                </a>
+
+
+                <!-- ==========================================
+                     CERRAR SESIÓN
+                =========================================== -->
+
+                <form
+                    method="POST"
+                    action="{% url 'logout' %}"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="btn btn-outline-danger"
+                    >
+                        Cerrar sesión
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</header>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const boton = document.getElementById("btnNotificaciones");
+    const panel = document.getElementById("panelNotificaciones");
+
+    if (!boton || !panel) {
+        return;
+    }
+
+    boton.addEventListener("click", function (event) {
+
+        event.stopPropagation();
+
+        panel.classList.toggle("mostrar");
+
+    });
+
+    panel.addEventListener("click", function (event) {
+
+        event.stopPropagation();
+
+    });
+
+    document.addEventListener("click", function () {
+
+        panel.classList.remove("mostrar");
+
+    });
+
+});
+</script>

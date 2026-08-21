@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+Reporte de Semilleros por Facultad
+{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/reportes.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div class="contenedor-reporte">
+
+    <!-- ENCABEZADO -->
+
+    <div class="encabezado-reporte">
+
+        <span class="etiqueta-seccion">
+            Reportes académicos
+        </span>
+
+        <h1>
+            Semilleros por Facultad
+        </h1>
+
+        <p>
+            Consulta la cantidad de semilleros de investigación
+            registrados en cada facultad.
+        </p>
+
+    </div>
+
+
+    <!-- TABLA -->
+
+    <div class="tabla-reporte">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Facultad
+                    </th>
+
+                    <th>
+                        Total de semilleros
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for item in facultades %}
+
+                <tr>
+
+                    <td class="dato-principal">
+                        {{ item.facultad }}
+                    </td>
+
+                    <td>
+
+                        <span class="cantidad-estudiantes">
+                            {{ item.cantidad }}
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td
+                        colspan="2"
+                        class="sin-registros-reporte"
+                    >
+                        No existen registros.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- ACCIONES -->
+
+    <div class="botones-reportes">
+
+        <a
+            href="{% url 'reportes' %}"
+            class="btn-volver"
+        >
+            Volver a reportes
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

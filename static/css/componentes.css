@@ -1,0 +1,529 @@
+/* ==========================================
+   SIGES
+   COMPONENTES GENERALES
+========================================== */
+
+
+/* ==========================================
+   CONTENEDOR
+========================================== */
+
+.contenedor{
+
+    width:100%;
+    max-width:var(--ancho-contenedor);
+
+    margin:0 auto;
+
+    padding:0 30px;
+}
+
+
+/* ==========================================
+   TARJETAS
+========================================== */
+
+.card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-borde-suave);
+
+    border-radius:var(--radio-mediano);
+
+    box-shadow:var(--sombra-card);
+
+    padding:30px;
+
+    margin-bottom:25px;
+
+    transition:
+        transform var(--transicion),
+        box-shadow var(--transicion),
+        border-color var(--transicion);
+}
+
+
+/*
+   La tarjeta se eleva ligeramente
+   cuando el usuario interactúa con ella.
+*/
+
+.card:hover{
+
+    box-shadow:var(--sombra-media);
+
+    border-color:#DDE2EA;
+}
+
+
+/* ==========================================
+   TARJETA DESTACADA
+========================================== */
+
+.card-destacada{
+
+    border-top:4px solid var(--color-dorado);
+
+    border-radius:
+        var(--radio-mediano)
+        var(--radio-mediano)
+        var(--radio-mediano)
+        var(--radio-mediano);
+}
+
+
+/* ==========================================
+   TÍTULOS
+========================================== */
+
+.titulo{
+
+    display:inline-block;
+
+    color:var(--color-primario);
+
+    font-size:30px;
+
+    font-weight:700;
+
+    line-height:1.25;
+
+    margin-bottom:10px;
+
+    padding-bottom:10px;
+
+    border-bottom:3px solid var(--color-dorado);
+}
+
+
+.subtitulo{
+
+    color:var(--color-texto-suave);
+
+    font-size:15px;
+
+    line-height:1.6;
+
+    margin-bottom:25px;
+}
+
+
+/* ==========================================
+   SEPARADOR
+========================================== */
+
+hr{
+
+    border:none;
+
+    border-top:1px solid var(--color-borde);
+
+    margin:25px 0;
+}
+
+
+/* ==========================================
+   FILTROS
+========================================== */
+
+.filtros-auditoria{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:25px;
+
+    padding:18px;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-borde-suave);
+
+    border-radius:var(--radio);
+
+    box-shadow:var(--sombra-suave);
+}
+
+
+/* ==========================================
+   INPUT DE BÚSQUEDA
+========================================== */
+
+.input-busqueda{
+
+    flex:1;
+
+    min-width:280px;
+
+    padding:12px 14px;
+
+    background:#fff;
+
+    color:var(--color-texto);
+
+    border:1px solid var(--color-borde);
+
+    border-radius:var(--radio);
+
+    font-size:14px;
+
+    outline:none;
+
+    transition:
+        border-color var(--transicion-rapida),
+        box-shadow var(--transicion-rapida);
+}
+
+
+.input-busqueda::placeholder{
+
+    color:var(--color-texto-claro);
+}
+
+
+.input-busqueda:focus{
+
+    border-color:var(--color-borde-focus);
+
+    box-shadow:
+        0 0 0 3px rgba(0,118,255,.10);
+}
+
+
+/* ==========================================
+   SELECT DE FILTRO
+========================================== */
+
+.select-filtro{
+
+    min-width:180px;
+
+    padding:12px 14px;
+
+    background:#fff;
+
+    color:var(--color-texto);
+
+    border:1px solid var(--color-borde);
+
+    border-radius:var(--radio);
+
+    font-size:14px;
+
+    cursor:pointer;
+
+    outline:none;
+
+    transition:
+        border-color var(--transicion-rapida),
+        box-shadow var(--transicion-rapida);
+}
+
+
+.select-filtro:focus{
+
+    border-color:var(--color-borde-focus);
+
+    box-shadow:
+        0 0 0 3px rgba(0,118,255,.10);
+}
+
+
+/* ==========================================
+   BADGES
+========================================== */
+
+.badge{
+
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:center;
+
+    min-height:28px;
+
+    padding:5px 11px;
+
+    border-radius:var(--radio-redondo);
+
+    color:#fff;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    line-height:1;
+
+    white-space:nowrap;
+}
+
+
+/* ==========================================
+   MÓDULOS
+========================================== */
+
+.badge-reportes{
+    background:#1565C0;
+}
+
+.badge-semilleros{
+    background:#2E7D32;
+}
+
+.badge-convocatorias{
+    background:#EF6C00;
+}
+
+.badge-solicitudes{
+    background:#8E24AA;
+}
+
+.badge-usuarios{
+    background:#546E7A;
+}
+
+.badge-auditoria{
+    background:#37474F;
+}
+
+
+/* ==========================================
+   ACCIONES
+========================================== */
+
+.badge-crear{
+    background:#2E7D32;
+}
+
+.badge-editar{
+    background:#1976D2;
+}
+
+.badge-eliminar{
+    background:#C62828;
+}
+
+.badge-consultar{
+    background:#455A64;
+}
+
+.badge-pdf{
+    background:#E53935;
+}
+
+.badge-excel{
+    background:#43A047;
+}
+
+.badge-aprobar{
+    background:#2E7D32;
+}
+
+.badge-rechazar{
+    background:#C62828;
+}
+
+
+/* ==========================================
+   BADGE DORADO
+========================================== */
+
+.badge-dorado{
+
+    background:var(--color-dorado);
+
+    color:var(--color-primario);
+}
+
+
+/* ==========================================
+   ESTADÍSTICAS
+========================================== */
+
+.estadisticas{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(150px,1fr)
+        );
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-borde-suave);
+
+    border-radius:var(--radio-mediano);
+
+    box-shadow:var(--sombra-card);
+
+    margin-bottom:35px;
+
+    overflow:hidden;
+}
+
+
+.stat-card{
+
+    min-height:130px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:20px;
+
+    border-right:1px solid var(--color-borde-suave);
+
+    transition:background var(--transicion);
+}
+
+
+.stat-card:hover{
+
+    background:var(--color-fondo-hover);
+}
+
+
+.stat-card:last-child{
+
+    border-right:none;
+}
+
+
+.stat-card h2,
+.stat-card h3{
+
+    color:var(--color-primario);
+
+    font-size:28px;
+
+    font-weight:700;
+
+    line-height:1;
+
+    margin-bottom:7px;
+}
+
+
+.stat-card p{
+
+    color:var(--color-texto-suave);
+
+    font-size:11px;
+
+    font-weight:600;
+
+    letter-spacing:.5px;
+
+    text-transform:uppercase;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:768px){
+
+    .contenedor{
+
+        padding:0 20px;
+    }
+
+
+    .card{
+
+        padding:22px;
+
+        border-radius:var(--radio);
+    }
+
+
+    .titulo{
+
+        font-size:25px;
+    }
+
+
+    .estadisticas{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+
+    .stat-card{
+
+        border-right:none;
+
+        border-bottom:1px solid var(--color-borde-suave);
+    }
+
+
+    .stat-card:nth-last-child(-n+2){
+
+        border-bottom:none;
+    }
+}
+
+
+@media(max-width:576px){
+
+    .contenedor{
+
+        padding:0 15px;
+    }
+
+
+    .filtros-auditoria{
+
+        flex-direction:column;
+
+        align-items:stretch;
+
+        padding:15px;
+    }
+
+
+    .input-busqueda,
+    .select-filtro{
+
+        width:100%;
+
+        min-width:100%;
+    }
+
+
+    .estadisticas{
+
+        grid-template-columns:1fr;
+    }
+
+
+    .stat-card{
+
+        border-right:none;
+
+        border-bottom:1px solid var(--color-borde-suave);
+    }
+
+
+    .stat-card:last-child{
+
+        border-bottom:none;
+    }
+}

@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+Dashboard Docente
+{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/dashboard_docente.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div class="dashboard-docente">
+
+    <!-- ==========================================
+         ENCABEZADO
+    =========================================== -->
+
+    <div class="encabezado">
+
+        <h1>Panel del Docente</h1>
+
+        <p class="subtitulo">
+            Bienvenido
+            <strong>{{ request.user.get_full_name }}</strong>.
+            Desde este panel podrás administrar los semilleros que tienes
+            asignados.
+        </p>
+
+    </div>
+
+
+    <!-- ==========================================
+         ESTADÍSTICAS
+    =========================================== -->
+
+    <div class="estadisticas">
+
+        <div class="stat-card">
+
+            <h2>{{ total_semilleros }}</h2>
+
+            <p>Mis semilleros</p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h2>{{ total_estudiantes }}</h2>
+
+            <p>Estudiantes</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         SEMILLEROS
+    =========================================== -->
+
+    <section class="seccion">
+
+        <div class="seccion-header">
+
+            <div>
+
+                <h2>Mis semilleros</h2>
+
+                <p>
+                    Semilleros de investigación que tienes asignados.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="lista-semilleros">
+
+            {% for semillero in semilleros %}
+
+                <article class="card-semillero">
+
+                    <div class="card-contenido">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h3>
+                                    {{ semillero.nombre }}
+                                </h3>
+
+                                <span class="estado disponible">
+                                    Asignado
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="card-body">
+
+                            <p>
+                                <strong>Facultad:</strong>
+                                {{ semillero.programa.facultad.nombre }}
+                            </p>
+
+                            <p>
+                                <strong>Programa:</strong>
+                                {{ semillero.programa.nombre }}
+                            </p>
+
+                            <p>
+                                <strong>
+                                    Línea de investigación:
+                                </strong>
+
+                                {{ semillero.linea_investigacion }}
+                            </p>
+
+                            <p class="descripcion">
+                                {{ semillero.descripcion|truncatewords:18 }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ==================================
+                         ACCIONES
+                    =================================== -->
+
+                    <div class="acciones">
+
+                        <a
+                            href="{% url 'detalle_semillero' semillero.pk %}"
+                            class="btn-detalle"
+                        >
+                            Ver detalle
+                        </a>
+
+
+                        <a
+                            href="{% url 'estudiantes_semillero' semillero.pk %}"
+                            class="btn-estudiantes"
+                        >
+                            Ver estudiantes
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="sin-registros">
+
+                    <h3>
+                        No tienes semilleros asignados.
+                    </h3>
+
+                    <p>
+                        Cuando un coordinador te asigne un semillero
+                        aparecerá aquí.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+{{ semillero.nombre }}
+{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/detalle_semillero.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div class="detalle-container">
+
+    <!-- ==========================================
+         ENCABEZADO
+    =========================================== -->
+
+    <section class="detalle-header">
+
+        <div class="detalle-header-contenido">
+
+            <div>
+
+                <span class="detalle-etiqueta">
+                    Semillero de investigación
+                </span>
+
+                <h1>
+                    {{ semillero.nombre }}
+                </h1>
+
+            </div>
+
+            <div class="estado-header">
+
+                {% if semillero.estado.nombre == "Activo" or semillero.estado.nombre == "Aprobado" %}
+
+                    <span class="badge activo">
+                        {{ semillero.estado.nombre }}
+                    </span>
+
+                {% elif semillero.estado.nombre == "En revisión" or semillero.estado.nombre == "Pendiente" %}
+
+                    <span class="badge revision">
+                        {{ semillero.estado.nombre }}
+                    </span>
+
+                {% else %}
+
+                    <span class="badge inactivo">
+                        {{ semillero.estado.nombre }}
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        {% if semillero.descripcion %}
+
+            <p class="descripcion">
+                {{ semillero.descripcion }}
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- ==========================================
+         INFORMACIÓN GENERAL
+    =========================================== -->
+
+    <section class="seccion-detalle">
+
+        <div class="seccion-titulo">
+
+            <h2>Información general</h2>
+
+        </div>
+
+
+        <div class="detalle-grid">
+
+            <div class="info-card">
+
+                <h3>Facultad</h3>
+
+                <p>
+                    {{ semillero.programa.facultad.nombre }}
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <h3>Programa</h3>
+
+                <p>
+                    {{ semillero.programa.nombre }}
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <h3>Línea de investigación</h3>
+
+                <p>
+                    {{ semillero.linea_investigacion }}
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <h3>Docente responsable</h3>
+
+                {% if semillero.docente_principal_nombre %}
+
+                    <p>
+                        {{ semillero.docente_principal_nombre }}
+                    </p>
+
+                {% else %}
+
+                    <p class="texto-suave">
+                        No asignado
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         JUSTIFICACIÓN
+    =========================================== -->
+
+    <section class="info-card bloque-completo">
+
+        <h3>
+            Justificación
+        </h3>
+
+        <div class="texto-largo">
+
+            {{ semillero.justificacion|linebreaks }}
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         COORDINADORES
+    =========================================== -->
+
+    <section class="info-card bloque-completo">
+
+        <h3>
+            Coordinadores
+        </h3>
+
+
+        <div class="lista-coordinadores">
+
+            {% for coordinador in semillero.coordinadores.all %}
+
+                {% if coordinador.activo %}
+
+                    <div class="coordinador-item">
+
+                        <div class="coordinador-info">
+
+                            <strong>
+                                {{ coordinador.docente.usuario.get_full_name }}
+                            </strong>
+
+                            {% if coordinador.coordinador_principal %}
+
+                                <span class="rol-coordinador">
+                                    Coordinador principal
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+            {% empty %}
+
+                <p class="texto-suave">
+                    No hay coordinadores asignados.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         ACCIONES
+    =========================================== -->
+
+    <section class="acciones-detalle">
+
+        {% if request.user.rol == "estudiante" %}
+
+            {% if estado_inscripcion == "pendiente" %}
+
+                <button
+                    type="button"
+                    class="btn-estado btn-pendiente"
+                    disabled
+                >
+                    Solicitud pendiente
+                </button>
+
+
+            {% elif estado_inscripcion == "aceptado" %}
+
+                <button
+                    type="button"
+                    class="btn-estado btn-aprobado"
+                    disabled
+                >
+                    Ya perteneces al semillero
+                </button>
+
+
+            {% elif estado_inscripcion == "rechazado" %}
+
+                <form
+                    method="POST"
+                    action="{% url 'inscribirse' semillero.id_semillero %}"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="btn-inscribirse"
+                    >
+                        Inscribirme nuevamente
+                    </button>
+
+                </form>
+
+
+            {% else %}
+
+                <form
+                    method="POST"
+                    action="{% url 'inscribirse' semillero.id_semillero %}"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="btn-inscribirse"
+                    >
+                        Inscribirme
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        {% endif %}
+
+
+        {% if request.user.rol == "coordinador" %}
+
+            <a
+                href="{% url 'administrar_semilleros' %}"
+                class="btn-volver"
+            >
+                Volver a semilleros
+            </a>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

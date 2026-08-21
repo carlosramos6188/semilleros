@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+Administrar Semilleros
+{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/administrar_semilleros.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div class="contenedor-admin">
+
+    <div class="encabezado">
+
+        <h1>Administración de Semilleros</h1>
+
+        <a href="{% url 'crear_semillero' %}" class="btn-nuevo">
+             Nuevo Semillero
+        </a>
+
+    </div>
+
+    <div class="buscador">
+
+        <input
+            type="text"
+            id="buscarSemillero"
+            placeholder="Buscar semillero..."
+            autocomplete="off">
+
+    </div>
+
+    <div class="lista-semilleros">
+
+        {% for semillero in semilleros %}
+
+        <div class="card-semillero">
+
+            <h2>{{ semillero.nombre }}</h2>
+
+            <p>
+                <strong>Facultad:</strong>
+                {{ semillero.programa.facultad.nombre }}
+            </p>
+
+            <p>
+                <strong>Programa:</strong>
+                {{ semillero.programa.nombre }}
+            </p>
+
+            <p>
+                <strong>Línea de investigación:</strong>
+                {{ semillero.linea_investigacion }}
+            </p>
+
+            <p>
+                <strong>Docente responsable:</strong>
+
+                {% if semillero.docente_principal_nombre %}
+
+                    {{ semillero.docente_principal_nombre }}
+
+                {% else %}
+
+                    <span class="sin-asignar">
+                        Sin asignar
+                    </span>
+
+                {% endif %}
+
+            </p>
+
+            <p>
+                <strong>Estado:</strong>
+                {{ semillero.estado.nombre }}
+            </p>
+
+                <div class="acciones">
+
+                    <a href="{% url 'detalle_semillero' semillero.pk %}" class="btn-ver">Ver</a>
+
+                    <a href="{% url 'editar_semillero' semillero.pk %}" class="btn-editar">Editar</a>
+
+                    <form
+                         method="POST"
+                         action="{% url 'eliminar_semillero' semillero.pk %}"
+                         onsubmit="return confirm('¿Deseas eliminar este semillero?');">
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="btn-eliminar">
+
+                        Eliminar
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="sin-registros">
+
+            No existen semilleros registrados.
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<script src="{% static 'js/administrar_semilleros.js' %}"></script>
+
+{% endblock %}

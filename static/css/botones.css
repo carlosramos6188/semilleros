@@ -1,0 +1,426 @@
+/* ==========================================
+   SIGES
+   BOTONES
+   Sistema de Gestión de Semilleros
+========================================== */
+
+
+/* ==========================================
+   BOTÓN BASE
+========================================== */
+
+.btn{
+
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:8px;
+
+    min-height:42px;
+
+    padding:10px 18px;
+
+    border:1px solid transparent;
+
+    border-radius:var(--radio);
+
+    font-family:var(--fuente-principal);
+
+    font-size:14px;
+
+    font-weight:600;
+
+    line-height:1.2;
+
+    text-decoration:none;
+
+    cursor:pointer;
+
+    white-space:nowrap;
+
+    transition:
+        background var(--transicion-rapida),
+        border-color var(--transicion-rapida),
+        color var(--transicion-rapida),
+        box-shadow var(--transicion-rapida),
+        transform var(--transicion-rapida);
+}
+
+
+/* ==========================================
+   HOVER GENERAL
+========================================== */
+
+.btn:hover{
+
+    transform:translateY(-1px);
+
+    box-shadow:var(--sombra-suave);
+}
+
+
+/* ==========================================
+   FOCUS
+========================================== */
+
+.btn:focus-visible{
+
+    outline:none;
+
+    box-shadow:
+        0 0 0 3px rgba(0,118,255,.18);
+}
+
+
+/* ==========================================
+   ACTIVE
+========================================== */
+
+.btn:active{
+
+    transform:translateY(0);
+
+    box-shadow:none;
+}
+
+
+/* ==========================================
+   DISABLED
+========================================== */
+
+.btn:disabled,
+.btn.disabled{
+
+    opacity:.55;
+
+    cursor:not-allowed;
+
+    pointer-events:none;
+
+    transform:none;
+
+    box-shadow:none;
+}
+
+
+/* ==========================================
+   PRIMARIO
+========================================== */
+
+.btn-primary{
+
+    background:var(--color-primario);
+
+    color:#fff;
+
+    border-color:var(--color-primario);
+}
+
+.btn-primary:hover{
+
+    background:var(--color-primario-hover);
+
+    border-color:var(--color-primario-hover);
+}
+
+
+/* ==========================================
+   SECUNDARIO
+========================================== */
+
+.btn-secondary{
+
+    background:#fff;
+
+    color:var(--color-texto);
+
+    border-color:var(--color-borde);
+}
+
+.btn-secondary:hover{
+
+    background:var(--color-fondo-hover);
+
+    border-color:#C7CDD8;
+}
+
+
+/* ==========================================
+   ÉXITO
+========================================== */
+
+.btn-success{
+
+    background:var(--color-exito);
+
+    color:#fff;
+
+    border-color:var(--color-exito);
+}
+
+.btn-success:hover{
+
+    background:#256628;
+
+    border-color:#256628;
+}
+
+
+/* ==========================================
+   PELIGRO
+========================================== */
+
+.btn-danger{
+
+    background:var(--color-peligro);
+
+    color:#fff;
+
+    border-color:var(--color-peligro);
+}
+
+.btn-danger:hover{
+
+    background:#D90C3B;
+
+    border-color:#D90C3B;
+}
+
+
+/* ==========================================
+   ADVERTENCIA
+========================================== */
+
+.btn-warning{
+
+    background:var(--color-dorado);
+
+    color:#2F2600;
+
+    border-color:var(--color-dorado);
+}
+
+.btn-warning:hover{
+
+    background:var(--color-dorado-hover);
+
+    border-color:var(--color-dorado-hover);
+}
+
+
+/* ==========================================
+   INFORMACIÓN
+========================================== */
+
+.btn-info{
+
+    background:var(--color-secundario);
+
+    color:#fff;
+
+    border-color:var(--color-secundario);
+}
+
+.btn-info:hover{
+
+    background:var(--color-secundario-hover);
+
+    border-color:var(--color-secundario-hover);
+}
+
+
+/* ==========================================
+   OUTLINE PRIMARIO
+========================================== */
+
+.btn-outline-primary{
+
+    background:transparent;
+
+    color:var(--color-primario);
+
+    border-color:var(--color-primario);
+}
+
+.btn-outline-primary:hover{
+
+    background:var(--color-primario);
+
+    color:#fff;
+}
+
+
+/* ==========================================
+   OUTLINE PELIGRO
+========================================== */
+
+.btn-outline-danger{
+
+    background:transparent;
+
+    color:var(--color-peligro);
+
+    border-color:var(--color-peligro);
+}
+
+.btn-outline-danger:hover{
+
+    background:var(--color-peligro);
+
+    color:#fff;
+}
+
+
+/* ==========================================
+   BOTÓN PEQUEÑO
+========================================== */
+
+.btn-sm{
+
+    min-height:34px;
+
+    padding:7px 12px;
+
+    border-radius:var(--radio-pequeno);
+
+    font-size:12px;
+}
+
+
+/* ==========================================
+   BOTÓN GRANDE
+========================================== */
+
+.btn-lg{
+
+    min-height:48px;
+
+    padding:12px 22px;
+
+    border-radius:var(--radio-mediano);
+
+    font-size:15px;
+}
+
+
+/* ==========================================
+   BOTÓN BLOQUE
+========================================== */
+
+.btn-block{
+
+    width:100%;
+}
+
+
+/* ==========================================
+   GRUPO DE BOTONES
+========================================== */
+
+.btn-group{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+}
+
+
+/* ==========================================
+   ACCIONES DE TABLA
+========================================== */
+
+.acciones{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+    flex-wrap:wrap;
+}
+
+
+/* ==========================================
+   BOTÓN DE ENLACE
+========================================== */
+
+.btn-link{
+
+    display:inline;
+
+    padding:0;
+
+    min-height:auto;
+
+    background:none;
+
+    border:none;
+
+    color:var(--color-primario);
+
+    font-size:14px;
+
+    font-weight:600;
+
+    text-decoration:none;
+
+    cursor:pointer;
+
+    box-shadow:none;
+
+    transform:none;
+}
+
+.btn-link:hover{
+
+    color:var(--color-primario-hover);
+
+    text-decoration:underline;
+
+    box-shadow:none;
+
+    transform:none;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:576px){
+
+    .btn-group{
+
+        width:100%;
+
+        flex-direction:column;
+
+        align-items:stretch;
+    }
+
+    .btn-group .btn{
+
+        width:100%;
+    }
+
+    .acciones{
+
+        flex-direction:column;
+
+        align-items:stretch;
+    }
+
+    .acciones .btn{
+
+        width:100%;
+    }
+}

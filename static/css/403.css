@@ -1,0 +1,93 @@
+/*=========================================
+PÁGINA 403
+=========================================*/
+
+.contenedor-403{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    min-height:75vh;
+
+    padding:40px;
+
+}
+
+.card-403{
+
+    width:650px;
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:50px;
+
+    text-align:center;
+
+    box-shadow:0 10px 35px rgba(0,0,0,.12);
+
+}
+
+.icono{
+
+    font-size:90px;
+
+    margin-bottom:20px;
+
+}
+
+.card-403 h1{
+
+    color:#b91c1c;
+
+    margin-bottom:20px;
+
+}
+
+.card-403 p{
+
+    color:#555;
+
+    line-height:1.7;
+
+}
+
+.detalle{
+
+    font-size:.95rem;
+
+    color:#777;
+
+    margin-bottom:30px;
+
+}
+
+.btn-volver{
+
+    display:inline-block;
+
+    margin-top:20px;
+
+    background:#003366;
+
+    color:white;
+
+    padding:14px 28px;
+
+    border-radius:8px;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+.btn-volver:hover{
+
+    background:#004a99;
+
+}

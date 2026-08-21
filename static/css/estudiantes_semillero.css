@@ -1,0 +1,602 @@
+/* ==========================================
+   SIGES
+   ESTUDIANTES DEL SEMILLERO
+========================================== */
+
+
+/* ==========================================
+   CONTENEDOR
+========================================== */
+
+.contenedor-estudiantes{
+
+    width:100%;
+
+    max-width:1250px;
+
+    margin:0 auto;
+
+    padding:5px 0 35px;
+
+}
+
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+
+.encabezado{
+
+    margin-bottom:25px;
+
+}
+
+
+.etiqueta-seccion{
+
+    display:block;
+
+    margin-bottom:7px;
+
+    color:var(--color-texto-suave);
+
+    font-size:11px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.7px;
+
+}
+
+
+.encabezado h1{
+
+    margin:0 0 8px;
+
+    color:var(--color-primario);
+
+    font-size:30px;
+
+    font-weight:700;
+
+    line-height:1.3;
+
+}
+
+
+.encabezado p{
+
+    margin:0;
+
+    color:var(--color-texto-suave);
+
+    font-size:14px;
+
+}
+
+
+.encabezado p strong{
+
+    color:var(--color-texto);
+
+}
+
+
+/* ==========================================
+   ESTADÍSTICAS
+========================================== */
+
+.estadisticas{
+
+    display:grid;
+
+    grid-template-columns:
+        minmax(180px,230px);
+
+    margin-bottom:25px;
+
+}
+
+
+.stat-card{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-borde-suave);
+
+    border-left:4px solid var(--color-primario);
+
+    border-radius:var(--radio-mediano);
+
+    padding:20px 22px;
+
+    box-shadow:var(--sombra-card);
+
+}
+
+
+.stat-contenido{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:3px;
+
+}
+
+
+.stat-numero{
+
+    color:var(--color-primario);
+
+    font-size:30px;
+
+    font-weight:700;
+
+    line-height:1.2;
+
+}
+
+
+.stat-label{
+
+    color:var(--color-texto-suave);
+
+    font-size:12px;
+
+    font-weight:600;
+
+}
+
+
+/* ==========================================
+   BUSCADOR
+========================================== */
+
+.buscador{
+
+    margin-bottom:20px;
+
+}
+
+
+.buscador label{
+
+    display:block;
+
+    margin-bottom:7px;
+
+    color:var(--color-texto);
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+
+.buscador input{
+
+    width:100%;
+
+    max-width:500px;
+
+    min-height:44px;
+
+    padding:11px 14px;
+
+    background:var(--color-card);
+
+    color:var(--color-texto);
+
+    border:1px solid var(--color-borde);
+
+    border-radius:var(--radio);
+
+    font-family:var(--fuente-principal);
+
+    font-size:14px;
+
+    outline:none;
+
+    transition:
+        border-color var(--transicion-rapida),
+        box-shadow var(--transicion-rapida);
+}
+
+
+.buscador input::placeholder{
+
+    color:var(--color-texto-claro);
+
+}
+
+
+.buscador input:focus{
+
+    border-color:var(--color-secundario);
+
+    box-shadow:
+        0 0 0 3px rgba(0,118,255,.10);
+
+}
+
+
+/* ==========================================
+   CONTENEDOR TABLA
+========================================== */
+
+.tabla-contenedor{
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-borde-suave);
+
+    border-radius:var(--radio-mediano);
+
+    box-shadow:var(--sombra-card);
+
+    overflow:hidden;
+
+}
+
+
+.tabla-responsive{
+
+    width:100%;
+
+    overflow-x:auto;
+
+}
+
+
+/* ==========================================
+   TABLA
+========================================== */
+
+table{
+
+    width:100%;
+
+    min-width:850px;
+
+    border-collapse:collapse;
+
+    background:var(--color-card);
+
+}
+
+
+thead{
+
+    background:var(--color-primario);
+
+}
+
+
+th{
+
+    padding:14px 16px;
+
+    color:#ffffff;
+
+    text-align:left;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.3px;
+
+    white-space:nowrap;
+
+}
+
+
+td{
+
+    padding:15px 16px;
+
+    color:var(--color-texto-secundario);
+
+    font-size:13px;
+
+    border-bottom:1px solid var(--color-borde-suave);
+
+    vertical-align:middle;
+
+}
+
+
+tbody tr{
+
+    transition:
+        background var(--transicion-rapida);
+
+}
+
+
+tbody tr:hover{
+
+    background:#F8FAFC;
+
+}
+
+
+tbody tr:last-child td{
+
+    border-bottom:none;
+
+}
+
+
+/* ==========================================
+   DATOS DEL ESTUDIANTE
+========================================== */
+
+.nombre-estudiante{
+
+    color:var(--color-texto);
+
+    font-weight:600;
+
+}
+
+
+.correo-estudiante{
+
+    color:var(--color-texto-suave);
+
+}
+
+
+/* ==========================================
+   ESTADOS
+========================================== */
+
+.estado{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-height:27px;
+
+    padding:5px 10px;
+
+    border-radius:var(--radio-redondo);
+
+    font-size:10px;
+
+    font-weight:700;
+
+    white-space:nowrap;
+
+}
+
+
+.estado.activo{
+
+    background:#E8F5E9;
+
+    color:#216E39;
+
+    border:1px solid #B7DFC0;
+
+}
+
+
+.estado.inactivo{
+
+    background:#FDE8ED;
+
+    color:#B30B32;
+
+    border:1px solid #F4B8C5;
+
+}
+
+
+/* ==========================================
+   SIN REGISTROS
+========================================== */
+
+.sin-registros{
+
+    padding:50px 30px;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-borde-suave);
+
+    border-radius:var(--radio-mediano);
+
+    box-shadow:var(--sombra-card);
+
+    text-align:center;
+
+}
+
+
+.sin-registros h2{
+
+    margin:0 0 10px;
+
+    color:var(--color-primario);
+
+    font-size:19px;
+
+}
+
+
+.sin-registros p{
+
+    max-width:550px;
+
+    margin:0 auto;
+
+    color:var(--color-texto-suave);
+
+    font-size:13px;
+
+    line-height:1.6;
+
+}
+
+
+/* ==========================================
+   ACCIONES
+========================================== */
+
+.acciones{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    margin-top:20px;
+
+}
+
+
+.btn-volver{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    min-height:42px;
+
+    padding:10px 18px;
+
+    background:#fff;
+
+    color:var(--color-primario);
+
+    border:1px solid var(--color-primario);
+
+    border-radius:var(--radio);
+
+    font-family:var(--fuente-principal);
+
+    font-size:13px;
+
+    font-weight:600;
+
+    text-decoration:none;
+
+    transition:
+        background var(--transicion-rapida),
+        color var(--transicion-rapida),
+        transform var(--transicion-rapida);
+}
+
+
+.btn-volver:hover{
+
+    background:var(--color-primario);
+
+    color:#fff;
+
+    transform:translateY(-1px);
+
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:800px){
+
+    .contenedor-estudiantes{
+
+        padding:0 15px 30px;
+
+    }
+
+
+    .encabezado h1{
+
+        font-size:26px;
+
+    }
+
+
+    .estadisticas{
+
+        grid-template-columns:
+            minmax(160px,220px);
+
+    }
+
+
+    .buscador input{
+
+        max-width:none;
+
+    }
+
+}
+
+
+@media(max-width:600px){
+
+    .contenedor-estudiantes{
+
+        padding:0 10px 25px;
+
+    }
+
+
+    .encabezado h1{
+
+        font-size:23px;
+
+    }
+
+
+    .estadisticas{
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .stat-card{
+
+        width:100%;
+
+    }
+
+
+    .tabla-contenedor{
+
+        border-radius:var(--radio);
+
+    }
+
+
+    .acciones{
+
+        justify-content:stretch;
+
+    }
+
+
+    .btn-volver{
+
+        width:100%;
+
+    }
+
+}

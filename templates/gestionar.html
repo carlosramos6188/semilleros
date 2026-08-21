@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+Gestión de Inscripciones
+{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/gestionar.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div class="contenedor-gestion">
+
+    <!-- ENCABEZADO -->
+
+    <div class="encabezado-gestion">
+
+        <span class="etiqueta-seccion">
+            Gestión académica
+        </span>
+
+        <h1>
+            Gestión de Inscripciones
+        </h1>
+
+        <p>
+            Revisa y administra las solicitudes de inscripción
+            realizadas por los estudiantes a los semilleros.
+        </p>
+
+    </div>
+
+
+    <!-- FILTROS Y BUSCADOR -->
+
+    <div class="panel-filtros">
+
+        <div class="filtros-contenido">
+
+            <div class="grupo-filtros">
+
+                <label>
+                    Filtrar solicitudes
+                </label>
+
+                <div class="filtros">
+
+                    <button
+                        type="button"
+                        class="btn-filtro"
+                        onclick="filtrar('todos', this)"
+                    >
+                        Todos
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn-filtro"
+                        onclick="filtrar('pendiente', this)"
+                    >
+                        Pendientes
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn-filtro"
+                        onclick="filtrar('aceptado', this)"
+                    >
+                        Aprobados
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn-filtro"
+                        onclick="filtrar('rechazado', this)"
+                    >
+                        Rechazados
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="buscador">
+
+                <label for="buscador">
+                    Buscar
+                </label>
+
+                <input
+                    type="text"
+                    id="buscador"
+                    placeholder="Nombre del estudiante o semillero..."
+                    onkeyup="buscar()"
+                    autocomplete="off"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TABLA -->
+
+    <div class="tabla-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Estudiante
+                    </th>
+
+                    <th>
+                        Semillero
+                    </th>
+
+                    <th>
+                        Estado
+                    </th>
+
+                    <th>
+                        Acciones
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for inscripcion in inscripciones %}
+
+                <tr data-estado="{{ inscripcion.estado_corto }}">
+
+                    <td>
+
+                        <div class="estudiante-info">
+
+                            <strong>
+                                {{ inscripcion.estudiante.usuario.get_full_name }}
+                            </strong>
+
+                            <span>
+                                {{ inscripcion.estudiante.usuario.correo }}
+                            </span>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="semillero-nombre">
+                            {{ inscripcion.semillero.nombre }}
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        {% if inscripcion.estado_corto == 'pendiente' %}
+
+                            <span class="estado pendiente">
+                                Pendiente
+                            </span>
+
+                        {% elif inscripcion.estado_corto == 'aceptado' %}
+
+                            <span class="estado aprobado">
+                                Aprobado
+                            </span>
+
+                        {% else %}
+
+                            <span class="estado rechazado">
+                                Rechazado
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if inscripcion.estado_corto == 'pendiente' %}
+
+                            <div class="acciones">
+
+                                <button
+                                    type="button"
+                                    class="aprobar"
+                                    onclick="aprobar({{ inscripcion.pk }}, this)"
+                                >
+                                    Aprobar
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="rechazar"
+                                    onclick="rechazar({{ inscripcion.pk }}, this)"
+                                >
+                                    Rechazar
+                                </button>
+
+                            </div>
+
+                        {% else %}
+
+                            <span class="sin-accion">
+                                Sin acciones disponibles
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td
+                        colspan="4"
+                        class="tabla-vacia"
+                    >
+                        No hay solicitudes registradas.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- NOTIFICACIONES -->
+
+<div id="toast-container"></div>
+
+
+<script src="{% static 'js/gestionar.js' %}"></script>
+
+{% endblock %}

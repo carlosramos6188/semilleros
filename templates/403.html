@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+Acceso denegado
+{% endblock %}
+
+{% block estilos %}
+
+<link rel="stylesheet" href="{% static 'css/403.css' %}">
+
+{% endblock %}
+
+{% block contenido %}
+
+<div class="contenedor-403">
+
+    <div class="card-403">
+
+        <div class="icono">
+
+            
+
+        </div>
+
+        <h1>
+
+            Acceso denegado
+
+        </h1>
+
+        <p>
+
+            No cuentas con los permisos necesarios para acceder a esta sección
+            del Sistema Integral de Gestión de Semilleros.
+
+        </p>
+
+        <hr>
+
+        <p class="detalle">
+
+            Si consideras que esto es un error,
+            comunícate con el Coordinador del sistema.
+
+        </p>
+
+        {% if request.user.rol == "coordinador" %}
+
+            <a
+                href="{% url 'dashboard_coordinador' %}"
+                class="btn-volver">
+
+                 Volver al Dashboard
+
+            </a>
+
+        {% elif request.user.rol == "docente" %}
+
+            <a
+                href="{% url 'dashboard_docente' %}"
+                class="btn-volver">
+
+                 Volver al Dashboard
+
+            </a>
+
+        {% else %}
+
+            <a
+                href="{% url 'dashboard' %}"
+                class="btn-volver">
+
+                 Volver al Dashboard
+
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

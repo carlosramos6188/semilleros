@@ -1,0 +1,315 @@
+/* ==========================================
+   NOTIFICACIONES
+========================================== */
+
+.notificaciones-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* ==========================================
+   BOTÓN CAMPANA
+========================================== */
+
+.btn-notificaciones {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--color-borde);
+    border-radius: 50%;
+
+    background: var(--color-card);
+    color: var(--color-texto);
+
+    font-size: 20px;
+    cursor: pointer;
+
+    transition: var(--transicion);
+}
+
+.btn-notificaciones:hover {
+    background: var(--color-fondo-hover);
+    border-color: var(--color-primario);
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   CONTADOR
+========================================== */
+
+.contador-notificaciones {
+    position: absolute;
+
+    top: -5px;
+    right: -5px;
+
+    min-width: 19px;
+    height: 19px;
+
+    padding: 0 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--color-peligro);
+    color: white;
+
+    border-radius: var(--radio-redondo);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    border: 2px solid var(--color-card);
+}
+
+/* ==========================================
+   PANEL
+========================================== */
+
+.panel-notificaciones {
+    position: absolute;
+
+    top: calc(100% + 12px);
+    right: 0;
+
+    width: 380px;
+    max-width: calc(100vw - 30px);
+
+    background: var(--color-card);
+
+    border: 1px solid var(--color-borde-suave);
+    border-radius: var(--radio);
+
+    box-shadow: var(--sombra-grande);
+
+    overflow: hidden;
+
+    z-index: var(--z-dropdown);
+
+    display: none;
+}
+
+/* Panel visible */
+
+.panel-notificaciones.mostrar {
+    display: block;
+}
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+
+.notificaciones-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 17px 18px;
+
+    border-bottom: 1px solid var(--color-borde-suave);
+}
+
+.notificaciones-header strong {
+    color: var(--color-texto);
+    font-size: 16px;
+}
+
+.notificaciones-header span {
+    color: var(--color-secundario);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ==========================================
+   LISTA
+========================================== */
+
+.notificaciones-lista {
+    max-height: 390px;
+    overflow-y: auto;
+}
+
+/* ==========================================
+   NOTIFICACIÓN
+========================================== */
+
+.notificacion-item {
+    display: flex;
+
+    gap: 12px;
+
+    padding: 15px 18px;
+
+    text-decoration: none;
+
+    border-bottom: 1px solid var(--color-borde-suave);
+
+    transition: background var(--transicion-rapida);
+}
+
+.notificacion-item:hover {
+    background: var(--color-fondo-hover);
+}
+
+/* No leída */
+
+.notificacion-item.no-leida {
+    background: rgba(0, 118, 255, .05);
+}
+
+.notificacion-item.no-leida:hover {
+    background: rgba(0, 118, 255, .09);
+}
+
+/* ==========================================
+   ICONO
+========================================== */
+
+.notificacion-icono {
+    width: 38px;
+    height: 38px;
+
+    min-width: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(19, 0, 253, .08);
+
+    border-radius: 50%;
+
+    font-size: 17px;
+}
+
+/* ==========================================
+   CONTENIDO
+========================================== */
+
+.notificacion-texto {
+    min-width: 0;
+}
+
+.notificacion-texto strong {
+    display: block;
+
+    color: var(--color-texto);
+
+    font-size: 13px;
+
+    margin-bottom: 4px;
+}
+
+.notificacion-texto p {
+    margin: 0 0 5px;
+
+    color: var(--color-texto-secundario);
+
+    font-size: 12px;
+
+    line-height: 1.4;
+}
+
+.notificacion-texto small {
+    color: var(--color-texto-suave);
+
+    font-size: 10px;
+}
+
+/* ==========================================
+   SIN NOTIFICACIONES
+========================================== */
+
+.sin-notificaciones-navbar {
+    padding: 35px 20px;
+
+    text-align: center;
+
+    color: var(--color-texto-suave);
+}
+
+.sin-notificaciones-navbar span {
+    display: block;
+
+    font-size: 30px;
+
+    margin-bottom: 10px;
+}
+
+.sin-notificaciones-navbar p {
+    margin: 0;
+
+    font-size: 13px;
+}
+
+/* ==========================================
+   VER TODAS
+========================================== */
+
+.ver-todas-notificaciones {
+    display: block;
+
+    padding: 14px;
+
+    text-align: center;
+
+    color: var(--color-primario);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    border-top: 1px solid var(--color-borde-suave);
+
+    transition: var(--transicion);
+}
+
+.ver-todas-notificaciones:hover {
+    background: var(--color-fondo-hover);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 576px) {
+
+    .panel-notificaciones {
+        position: fixed;
+
+        top: 75px;
+        left: 15px;
+        right: 15px;
+
+        width: auto;
+        max-width: none;
+    }
+
+    .btn-notificaciones {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* ==========================================
+   ACCIÓN DE LA NOTIFICACIÓN
+========================================== */
+
+.notificacion-accion {
+    display: inline-block;
+
+    margin-top: 8px;
+
+    color: var(--color-primario);
+
+    font-size: 11px;
+    font-weight: 700;
+}

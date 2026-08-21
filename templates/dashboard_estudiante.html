@@ -1,0 +1,420 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+Dashboard Estudiante
+{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/dashboard_estudiante.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div id="toast-container-ajax"></div>
+
+<div class="dashboard-estudiante">
+
+    <!-- ==========================================
+         ENCABEZADO
+    =========================================== -->
+
+    <div class="encabezado">
+
+        <h1>Explora nuestros semilleros</h1>
+
+        <p class="subtitulo">
+            Bienvenido
+            <strong>{{ request.user.get_full_name }}</strong>.
+            Selecciona un semillero de investigación y consulta toda su
+            información antes de realizar tu inscripción.
+        </p>
+
+    </div>
+
+
+    <!-- ==========================================
+         CONVOCATORIA
+    =========================================== -->
+
+    {% if convocatoria_activa %}
+
+        <div class="convocatoria-card activa">
+
+            <div>
+                <h2>Convocatoria activa</h2>
+
+                <p>
+                    <strong>{{ convocatoria_activa.nombre }}</strong>
+                </p>
+
+                <p>
+                    Inscripciones abiertas hasta el
+                    <strong>
+                        {{ convocatoria_activa.fecha_fin|date:"d/m/Y" }}
+                    </strong>
+                </p>
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="convocatoria-card cerrada">
+
+            <div>
+
+                <h2>Convocatoria cerrada</h2>
+
+                <p>
+                    Actualmente no existen convocatorias activas.
+                </p>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- ==========================================
+         BUSCADOR
+    =========================================== -->
+
+    <section class="buscador">
+
+        <label for="buscarSemillero">
+            Buscar semillero
+        </label>
+
+        <input
+            type="text"
+            id="buscarSemillero"
+            placeholder="Escribe el nombre del semillero..."
+            autocomplete="off"
+        >
+
+    </section>
+
+
+    <!-- ==========================================
+         SEMILLEROS
+    =========================================== -->
+
+    <section>
+
+        <div class="titulo-seccion-contenedor">
+
+            <h2 class="titulo-seccion">
+                Semilleros disponibles
+            </h2>
+
+        </div>
+
+
+        <div class="contenedor-semilleros">
+
+            {% for semillero in semilleros %}
+
+                <div class="card-semillero">
+
+                    <div class="card-contenido">
+
+                        <h3>
+                            {{ semillero.nombre }}
+                        </h3>
+
+                        <div class="informacion-semillero">
+
+                            <p>
+                                <strong>Facultad:</strong>
+                                {{ semillero.programa.facultad.nombre }}
+                            </p>
+
+                            <p>
+                                <strong>Programa:</strong>
+                                {{ semillero.programa.nombre }}
+                            </p>
+
+                        </div>
+
+                        <p class="descripcion-semillero">
+                            {{ semillero.descripcion|truncatewords:20 }}
+                        </p>
+
+                    </div>
+
+
+                    <!-- ==================================
+                         ACCIONES
+                    =================================== -->
+
+                    <div
+                        class="acciones"
+                        data-semillero-id="{{ semillero.pk }}"
+                    >
+
+                        <a
+                            href="{% url 'detalle_semillero' semillero.pk %}"
+                            class="btn-detalle"
+                        >
+                            Ver detalle
+                        </a>
+
+
+                        {% if semillero.estado_inscripcion_actual == "pendiente" %}
+
+                            <button
+                                class="btn-pendiente"
+                                disabled
+                            >
+                                Pendiente
+                            </button>
+
+
+                        {% elif semillero.estado_inscripcion_actual == "aceptado" %}
+
+                            <button
+                                class="btn-aprobado"
+                                disabled
+                            >
+                                Aprobado
+                            </button>
+
+
+                        {% elif semillero.estado_inscripcion_actual == "rechazado" %}
+
+                            <button
+                                class="btn-rechazado"
+                                disabled
+                            >
+                                Rechazado
+                            </button>
+
+
+                        {% else %}
+
+                            {% if convocatoria_activa %}
+
+                                <form
+                                    class="form-inscribirse"
+                                    method="POST"
+                                    action="{% url 'inscribirse' semillero.pk %}"
+                                >
+
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="btn-inscribir"
+                                    >
+                                        Inscribirme
+                                    </button>
+
+                                </form>
+
+                            {% else %}
+
+                                <button
+                                    class="btn-cerrado"
+                                    disabled
+                                >
+                                    Inscripciones cerradas
+                                </button>
+
+                            {% endif %}
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+            {% empty %}
+
+                <div class="sin-registros">
+
+                    <h3>
+                        No existen semilleros registrados.
+                    </h3>
+
+                    <p>
+                        Actualmente no hay semilleros disponibles para consultar.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+
+const buscador = document.getElementById("buscarSemillero");
+
+if (buscador) {
+
+    buscador.addEventListener("keyup", function () {
+
+        const texto = buscador.value.toLowerCase();
+
+        const tarjetas =
+            document.querySelectorAll(".card-semillero");
+
+        tarjetas.forEach(function (card) {
+
+            const contenido =
+                card.innerText.toLowerCase();
+
+            card.style.display =
+                contenido.includes(texto)
+                    ? "flex"
+                    : "none";
+
+        });
+
+    });
+
+}
+
+
+function getCSRFToken() {
+
+    const cookie = document.cookie
+        .split("; ")
+        .find(row => row.startsWith("csrftoken"));
+
+    return cookie
+        ? cookie.split("=")[1]
+        : "";
+
+}
+
+
+function showToastAjax(mensaje, tipo = "success") {
+
+    const container =
+        document.getElementById("toast-container-ajax");
+
+    const toast =
+        document.createElement("div");
+
+    toast.className =
+        `toast ${tipo}`;
+
+    toast.innerText =
+        mensaje;
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+
+        toast.remove();
+
+    }, 3500);
+
+}
+
+
+const MENSAJES_ESTADO = {
+
+    "ok": {
+        texto: "Inscripción enviada correctamente.",
+        tipo: "success"
+    },
+
+    "ya_pertenece": {
+        texto: "Ya perteneces a un semillero activo. No puedes inscribirte a otro.",
+        tipo: "error"
+    },
+
+    "existe": {
+        texto: "Ya tienes una solicitud registrada para este semillero.",
+        tipo: "warning"
+    },
+
+    "convocatoria_cerrada": {
+        texto: "No hay una convocatoria activa en este momento.",
+        tipo: "warning"
+    },
+
+    "error": {
+        texto: "No se pudo procesar la inscripción.",
+        tipo: "error"
+    }
+
+};
+
+
+document
+    .querySelectorAll(".form-inscribirse")
+    .forEach(function (form) {
+
+        form.addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            fetch(form.action, {
+
+                method: "POST",
+
+                headers: {
+                    "X-CSRFToken": getCSRFToken()
+                }
+
+            })
+
+            .then(res => res.json())
+
+            .then(data => {
+
+                const info =
+                    MENSAJES_ESTADO[data.estado]
+                    || MENSAJES_ESTADO["error"];
+
+                showToastAjax(
+                    info.texto,
+                    info.tipo
+                );
+
+
+                if (data.estado === "ok") {
+
+                    const acciones =
+                        form.closest(".acciones");
+
+                    acciones
+                        .querySelector(".form-inscribirse")
+                        .outerHTML =
+                        '<button class="btn-pendiente" disabled>Pendiente</button>';
+
+                }
+
+            })
+
+            .catch(() => {
+
+                showToastAjax(
+                    "Error de conexión al inscribirse.",
+                    "error"
+                );
+
+            });
+
+        });
+
+    });
+
+</script>
+
+{% endblock %}

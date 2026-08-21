@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block titulo %}
+Administración de Usuarios
+{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/administrar_usuarios.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div class="contenedor-admin">
+
+    <!-- ==========================================
+         ENCABEZADO
+    =========================================== -->
+
+    <div class="encabezado">
+
+        <div class="encabezado-info">
+
+            <span class="etiqueta-seccion">
+                Gestión del sistema
+            </span>
+
+            <h1>
+                Administración de Usuarios
+            </h1>
+
+            <p class="subtitulo">
+                Gestiona los usuarios, roles y estados de acceso
+                al Sistema Integral de Gestión de Semilleros.
+            </p>
+
+        </div>
+
+
+        <a
+            href="{% url 'crear_usuario' %}"
+            class="btn-nuevo"
+        >
+            Nuevo Usuario
+        </a>
+
+    </div>
+
+
+    <!-- ==========================================
+         BUSCADOR
+    =========================================== -->
+
+    <div class="buscador">
+
+        <label for="buscarUsuario">
+            Buscar usuario
+        </label>
+
+        <input
+            type="text"
+            id="buscarUsuario"
+            placeholder="Nombre, correo o rol..."
+            autocomplete="off"
+        >
+
+    </div>
+
+
+    <!-- ==========================================
+         LISTADO
+    =========================================== -->
+
+    <div class="lista-usuarios">
+
+        {% for usuario in usuarios %}
+
+            <article class="card-usuario">
+
+                <!-- ==================================
+                     INFORMACIÓN PRINCIPAL
+                =================================== -->
+
+                <div class="usuario-contenido">
+
+                    <div class="usuario-encabezado">
+
+                        <div>
+
+                            <h2>
+                                {{ usuario.get_full_name }}
+                            </h2>
+
+                            <span class="usuario-correo">
+                                {{ usuario.correo }}
+                            </span>
+
+                        </div>
+
+
+                        {% if usuario.activo %}
+
+                            <span class="estado activo">
+                                Activo
+                            </span>
+
+                        {% else %}
+
+                            <span class="estado inactivo">
+                                Inactivo
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- ==================================
+                         DATOS
+                    =================================== -->
+
+                    <div class="datos-usuario">
+
+                        <div class="dato">
+
+                            <span class="dato-label">
+                                Nombre completo
+                            </span>
+
+                            <strong>
+                                {{ usuario.nombres }} {{ usuario.apellidos }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="dato">
+
+                            <span class="dato-label">
+                                Correo electrónico
+                            </span>
+
+                            <strong>
+                                {{ usuario.correo }}
+                            </strong>
+
+                        </div>
+
+
+                        <div class="dato">
+
+                            <span class="dato-label">
+                                Rol
+                            </span>
+
+                            <strong>
+                                {{ usuario.rol_fk.nombre }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==================================
+                     ACCIONES
+                =================================== -->
+
+                <div class="acciones">
+
+                    <a
+                        href="{% url 'editar_usuario' usuario.pk %}"
+                        class="btn-editar"
+                    >
+                        Editar
+                    </a>
+
+
+                    <a
+                        href="{% url 'cambiar_estado_usuario' usuario.pk %}"
+                        class="{% if usuario.activo %}btn-desactivar{% else %}btn-activar{% endif %}"
+                    >
+
+                        {% if usuario.activo %}
+                            Desactivar
+                        {% else %}
+                            Activar
+                        {% endif %}
+
+                    </a>
+
+                </div>
+
+            </article>
+
+
+        {% empty %}
+
+            <!-- ======================================
+                 SIN REGISTROS
+            ======================================= -->
+
+            <div class="sin-registros">
+
+                <h2>
+                    No existen usuarios registrados
+                </h2>
+
+                <p>
+                    Puedes crear un nuevo usuario utilizando
+                    el botón <strong>Nuevo Usuario</strong>.
+                </p>
+
+                <a
+                    href="{% url 'crear_usuario' %}"
+                    class="btn-vacio"
+                >
+                    Crear usuario
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     BUSCADOR
+=========================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const buscador =
+        document.getElementById("buscarUsuario");
+
+    const tarjetas =
+        document.querySelectorAll(".card-usuario");
+
+
+    if (!buscador) {
+        return;
+    }
+
+
+    buscador.addEventListener("input", function () {
+
+        const texto =
+            this.value.toLowerCase().trim();
+
+
+        tarjetas.forEach(function (tarjeta) {
+
+            const contenido =
+                tarjeta.textContent.toLowerCase();
+
+
+            tarjeta.style.display =
+                contenido.includes(texto)
+                    ? ""
+                    : "none";
+
+        });
+
+    });
+
+});
+
+</script>
+
+<script src="{% static 'js/administrar_usuarios.js' %}"></script>
+
+{% endblock %}

@@ -1,0 +1,717 @@
+/* ==========================================
+   SIGES
+   DASHBOARD ESTUDIANTE
+========================================== */
+
+
+/* ==========================================
+   CONTENEDOR
+========================================== */
+
+.dashboard-estudiante{
+
+    width:100%;
+
+    max-width:1400px;
+
+    margin:0 auto;
+
+    padding:40px 30px 60px;
+}
+
+
+/* ==========================================
+   ENCABEZADO
+========================================== */
+
+.encabezado{
+
+    margin-bottom:30px;
+}
+
+
+.encabezado h1{
+
+    margin:0 0 8px;
+
+    color:var(--color-primario);
+
+    font-size:32px;
+
+    font-weight:700;
+
+    line-height:1.25;
+}
+
+
+.dashboard-estudiante .subtitulo{
+
+    max-width:900px;
+
+    margin:0;
+
+    color:var(--color-texto-suave);
+
+    font-size:14px;
+
+    line-height:1.7;
+}
+
+
+.dashboard-estudiante .subtitulo strong{
+
+    color:var(--color-primario);
+
+    font-weight:700;
+}
+
+
+/* ==========================================
+   CONVOCATORIA
+========================================== */
+
+.convocatoria-card{
+
+    width:100%;
+
+    margin-bottom:30px;
+
+    padding:24px 28px;
+
+    border-radius:var(--radio-mediano);
+
+    border:1px solid transparent;
+
+    box-shadow:var(--sombra-card);
+}
+
+
+.convocatoria-card h2{
+
+    margin:0 0 10px;
+
+    font-size:20px;
+
+    font-weight:700;
+}
+
+
+.convocatoria-card p{
+
+    margin:5px 0;
+
+    font-size:14px;
+
+    line-height:1.6;
+}
+
+
+.convocatoria-card strong{
+
+    font-weight:700;
+}
+
+
+/* ACTIVA */
+
+.convocatoria-card.activa{
+
+    background:#F0FDF4;
+
+    color:#166534;
+
+    border-color:#BBF7D0;
+
+    border-left:4px solid var(--color-exito);
+}
+
+
+/* CERRADA */
+
+.convocatoria-card.cerrada{
+
+    background:#FEF2F2;
+
+    color:#991B1B;
+
+    border-color:#FECACA;
+
+    border-left:4px solid var(--color-peligro);
+}
+
+
+/* ==========================================
+   BUSCADOR
+========================================== */
+
+.buscador{
+
+    width:100%;
+
+    margin-bottom:35px;
+
+    padding:20px;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-borde-suave);
+
+    border-radius:var(--radio-mediano);
+
+    box-shadow:var(--sombra-card);
+}
+
+
+.buscador label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    color:var(--color-texto);
+
+    font-size:14px;
+
+    font-weight:700;
+}
+
+
+.buscador input{
+
+    width:100%;
+
+    max-width:520px;
+
+    padding:13px 15px;
+
+    color:var(--color-texto);
+
+    background:#fff;
+
+    border:1px solid var(--color-borde);
+
+    border-radius:var(--radio);
+
+    font-family:var(--fuente-principal);
+
+    font-size:14px;
+
+    outline:none;
+
+    transition:
+        border-color var(--transicion-rapida),
+        box-shadow var(--transicion-rapida);
+}
+
+
+.buscador input::placeholder{
+
+    color:var(--color-texto-claro);
+}
+
+
+.buscador input:focus{
+
+    border-color:var(--color-borde-focus);
+
+    box-shadow:
+        0 0 0 3px rgba(0,118,255,.10);
+}
+
+
+/* ==========================================
+   TÍTULO DE SECCIÓN
+========================================== */
+
+.titulo-seccion-contenedor{
+
+    margin-bottom:20px;
+}
+
+
+.titulo-seccion{
+
+    margin:0;
+
+    color:var(--color-primario);
+
+    font-size:22px;
+
+    font-weight:700;
+}
+
+
+/* ==========================================
+   GRID DE SEMILLEROS
+========================================== */
+
+.contenedor-semilleros{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(320px,1fr)
+        );
+
+    gap:24px;
+}
+
+
+/* ==========================================
+   TARJETA SEMILLERO
+========================================== */
+
+.card-semillero{
+
+    min-width:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    background:var(--color-card);
+
+    border:1px solid var(--color-borde-suave);
+
+    border-top:4px solid var(--color-primario);
+
+    border-radius:var(--radio-mediano);
+
+    box-shadow:var(--sombra-card);
+
+    padding:25px;
+
+    transition:
+        transform var(--transicion),
+        box-shadow var(--transicion),
+        border-color var(--transicion);
+}
+
+
+.card-semillero:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:var(--sombra-media);
+
+    border-top-color:var(--color-dorado);
+}
+
+
+/* ==========================================
+   CONTENIDO
+========================================== */
+
+.card-contenido{
+
+    flex:1;
+}
+
+
+.card-semillero h3{
+
+    margin:0 0 18px;
+
+    color:var(--color-primario);
+
+    font-size:19px;
+
+    font-weight:700;
+
+    line-height:1.35;
+}
+
+
+.informacion-semillero{
+
+    margin-bottom:15px;
+
+    padding-bottom:12px;
+
+    border-bottom:1px solid var(--color-borde-suave);
+}
+
+
+.informacion-semillero p{
+
+    margin:6px 0;
+
+    color:var(--color-texto-secundario);
+
+    font-size:13px;
+
+    line-height:1.5;
+}
+
+
+.informacion-semillero strong{
+
+    color:var(--color-texto);
+
+    font-weight:700;
+}
+
+
+.descripcion-semillero{
+
+    margin:0 0 25px;
+
+    color:var(--color-texto-suave);
+
+    font-size:13px;
+
+    line-height:1.65;
+}
+
+
+/* ==========================================
+   ACCIONES
+========================================== */
+
+.dashboard-estudiante .acciones{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+
+    margin-top:auto;
+}
+
+
+.btn-detalle,
+.btn-inscribir,
+.btn-pendiente,
+.btn-aprobado,
+.btn-rechazado,
+.btn-cerrado{
+
+    min-height:40px;
+
+    padding:9px 16px;
+
+    border-radius:var(--radio);
+
+    font-family:var(--fuente-principal);
+
+    font-size:13px;
+
+    font-weight:600;
+
+    line-height:1.2;
+
+    text-align:center;
+
+    text-decoration:none;
+
+    white-space:nowrap;
+}
+
+
+/* ==========================================
+   DETALLE
+========================================== */
+
+.btn-detalle{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:var(--color-primario);
+
+    color:#fff;
+
+    border:1px solid var(--color-primario);
+
+    transition:var(--transicion-rapida);
+}
+
+
+.btn-detalle:hover{
+
+    background:var(--color-primario-hover);
+
+    border-color:var(--color-primario-hover);
+
+    color:#fff;
+
+    transform:translateY(-1px);
+}
+
+
+/* ==========================================
+   INSCRIBIR
+========================================== */
+
+.btn-inscribir{
+
+    background:var(--color-exito);
+
+    color:#fff;
+
+    border:1px solid var(--color-exito);
+
+    cursor:pointer;
+
+    transition:var(--transicion-rapida);
+}
+
+
+.btn-inscribir:hover{
+
+    background:#256628;
+
+    border-color:#256628;
+
+    transform:translateY(-1px);
+}
+
+
+/* ==========================================
+   ESTADOS
+========================================== */
+
+.btn-pendiente,
+.btn-aprobado,
+.btn-rechazado,
+.btn-cerrado{
+
+    border:1px solid transparent;
+
+    cursor:default;
+}
+
+
+.btn-pendiente{
+
+    background:#FFF4CC;
+
+    color:#7A5B00;
+
+    border-color:#F5D978;
+}
+
+
+.btn-aprobado{
+
+    background:#E8F5E9;
+
+    color:#256628;
+
+    border-color:#B9DEBC;
+}
+
+
+.btn-rechazado{
+
+    background:#FDE8ED;
+
+    color:#B30B32;
+
+    border-color:#F4B8C5;
+}
+
+
+.btn-cerrado{
+
+    background:#F1F3F5;
+
+    color:#6B7280;
+
+    border-color:#DDE1E7;
+
+    cursor:not-allowed;
+}
+
+
+/* ==========================================
+   SIN REGISTROS
+========================================== */
+
+.sin-registros{
+
+    grid-column:1 / -1;
+
+    padding:50px 30px;
+
+    text-align:center;
+
+    background:var(--color-card);
+
+    border:1px dashed #CDD3DE;
+
+    border-radius:var(--radio-mediano);
+
+    box-shadow:var(--sombra-suave);
+}
+
+
+.sin-registros h3{
+
+    margin:0 0 8px;
+
+    color:var(--color-primario);
+
+    font-size:19px;
+}
+
+
+.sin-registros p{
+
+    margin:0;
+
+    color:var(--color-texto-suave);
+
+    font-size:13px;
+}
+
+
+/* ==========================================
+   TOAST AJAX
+========================================== */
+
+#toast-container-ajax{
+
+    position:fixed;
+
+    top:20px;
+
+    right:20px;
+
+    z-index:var(--z-notificacion);
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:900px){
+
+    .dashboard-estudiante{
+
+        padding:35px 25px 50px;
+    }
+
+
+    .contenedor-semilleros{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+}
+
+
+@media(max-width:700px){
+
+    .dashboard-estudiante{
+
+        padding:30px 20px 45px;
+    }
+
+
+    .encabezado h1{
+
+        font-size:28px;
+    }
+
+
+    .dashboard-estudiante .subtitulo{
+
+        font-size:13px;
+    }
+
+
+    .contenedor-semilleros{
+
+        grid-template-columns:1fr;
+    }
+
+
+    .convocatoria-card{
+
+        padding:20px;
+    }
+
+
+    .buscador{
+
+        padding:18px;
+    }
+
+
+    .buscador input{
+
+        max-width:none;
+    }
+}
+
+
+@media(max-width:480px){
+
+    .dashboard-estudiante{
+
+        padding:25px 15px 40px;
+    }
+
+
+    .encabezado h1{
+
+        font-size:24px;
+    }
+
+
+    .titulo-seccion{
+
+        font-size:20px;
+    }
+
+
+    .card-semillero{
+
+        padding:20px;
+    }
+
+
+    .dashboard-estudiante .acciones{
+
+        flex-direction:column;
+
+        align-items:stretch;
+    }
+
+
+    .btn-detalle,
+    .btn-inscribir,
+    .btn-pendiente,
+    .btn-aprobado,
+    .btn-rechazado,
+    .btn-cerrado{
+
+        width:100%;
+    }
+
+
+    #toast-container-ajax{
+
+        left:15px;
+
+        right:15px;
+
+        top:15px;
+    }
+}
