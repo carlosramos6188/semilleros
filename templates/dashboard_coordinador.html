@@ -345,69 +345,37 @@ Dashboard Coordinador
 <script>
 
 const ctx = document.getElementById('graficoSolicitudes');
+const solicitudesData = {{ grafica_solicitudes|safe }};
 
 new Chart(ctx, {
-
     type: 'bar',
-
     data: {
-
-        labels: [
-            'Pendientes',
-            'Aprobadas',
-            'Rechazadas'
-        ],
-
+        labels: ['Pendientes', 'Aprobadas', 'Rechazadas'],
         datasets: [{
-
             label: 'Solicitudes',
-
-            data: {{ grafica_solicitudes|safe }},
-
-            backgroundColor: [
-                '#F9A825',
-                '#2E7D32',
-                '#D32F2F'
-            ],
-
+            data: solicitudesData,
+            backgroundColor: ['#F9A825', '#2E7D32', '#D32F2F'],
             borderRadius: 8,
-
             borderWidth: 1
-
         }]
-
     },
-
     options: {
-
         responsive: true,
-
         maintainAspectRatio: false,
-
         plugins: {
-
             legend: {
                 display: false
             }
-
         },
-
         scales: {
-
             y: {
-
                 beginAtZero: true,
-
                 ticks: {
                     precision: 0
                 }
-
             }
-
         }
-
     }
-
 });
 
 </script>
