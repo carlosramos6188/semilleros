@@ -151,3 +151,10 @@ AUTH_USER_MODEL = 'users.Usuario'
 
 LOGIN_REDIRECT_URL = '/dashboard/'
 LOGOUT_REDIRECT_URL = '/accounts/login/'
+
+# ==========================================
+# RECUPERACIÓN DE CONTRASEÑA (PRUEBA LOCAL)
+# ==========================================
+
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+DEFAULT_FROM_EMAIL = 'siges@americana.edu.co'

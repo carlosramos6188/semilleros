@@ -1,7 +1,9 @@
 from django import forms
+from django.contrib.auth.forms import PasswordResetForm
 
 from academico.models import Programa
 from users.models import Docente, Estudiante, Rol, Usuario
+
 
 
 # ==========================================
@@ -550,3 +552,20 @@ class RegistroEstudianteForm(forms.ModelForm):
             )
 
         return usuario
+
+class UsuarioPasswordResetForm(PasswordResetForm):
+    email_field_name = "correo"
+
+    def get_users(self, email):
+        usuarios = Usuario._default_manager.filter(
+            correo__iexact=email,
+            activo=True,
+        )
+
+        for usuario in usuarios:
+            if usuario.has_usable_password():
+                yield usuario
+
+    def save(self, *args, **kwargs):
+        kwargs.setdefault("domain_override", "127.0.0.1:8000")
+        return super().save(*args, **kwargs)

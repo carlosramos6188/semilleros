@@ -4,15 +4,18 @@ from django.shortcuts import (
     get_object_or_404
 )
 
-
 from django.contrib import messages
-from .forms import UsuarioForm, RegistroEstudianteForm
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseForbidden
-from notificaciones.models import Notificacion
 
+from django.contrib.auth.views import (
+    PasswordResetView,
+    PasswordResetConfirmView,
+)
+from .forms import (UsuarioForm,RegistroEstudianteForm,UsuarioPasswordResetForm,)
+
+from notificaciones.models import Notificacion
 from .models import Usuario
-from .forms import UsuarioForm
 
 
 # ==========================================
@@ -220,3 +223,18 @@ def registro_estudiante(request):
             "form": form
         }
     )
+
+# ==========================================
+# RECUPERAR CONTRASEÑA
+# ==========================================
+
+class RecuperarContrasenaView(PasswordResetView):
+    form_class = UsuarioPasswordResetForm
+    email_field = "correo"
+    template_name = "registration/password_reset_form.html"
+    email_template_name = "registration/password_reset_email.txt"
+    html_email_template_name = "registration/password_reset_email.html"
+    success_url = "/accounts/password_reset/done/"
+
+class ConfirmarRecuperacionContrasenaView(PasswordResetConfirmView):
+    pass

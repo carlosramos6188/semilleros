@@ -47,6 +47,7 @@ class CausaSalida(models.Model):
         return self.nombre
 
 
+
 class Usuario(AbstractBaseUser):
     """
     Reemplaza al Usuario(AbstractUser) anterior. Ahora está respaldado
@@ -70,10 +71,11 @@ class Usuario(AbstractBaseUser):
     apellidos = models.CharField(max_length=120)
     correo = models.CharField(max_length=150, unique=True, blank=True, null=True)
     telefono = models.CharField(max_length=30, blank=True, null=True)
-    # 'password' es el nombre que Django espera internamente (set_password,
-    # check_password, etc). Lo mapeamos a la columna real 'password_hash'.
+
+    # Django usa este campo para almacenar la contraseña.
     password = models.TextField(db_column="password_hash", blank=True, null=True)
-    last_login = None  # tu tabla 'usuario' no tiene esta columna, la desactivamos
+
+    last_login = None
     activo = models.BooleanField(default=True)
     fecha_creacion = models.DateTimeField(auto_now_add=True)
 
@@ -81,6 +83,10 @@ class Usuario(AbstractBaseUser):
 
     USERNAME_FIELD = "correo"
     REQUIRED_FIELDS = ["nombres", "apellidos"]
+
+    @classmethod
+    def get_email_field_name(cls):
+        return "correo"
 
     class Meta:
         db_table = "usuario"
@@ -96,15 +102,6 @@ class Usuario(AbstractBaseUser):
         return self.nombres
 
     # --- Compatibilidad con tu código existente ---
-    # users/decorators.py usa `request.user.rol` como string
-    # ("coordinador", "docente", "estudiante"). Con el nuevo esquema
-    # 'rol' es una FK, así que exponemos esta propiedad para no tener
-    # que reescribir los decoradores.
-    # Mapeo temporal: tu código (decoradores, vistas) todavía piensa en
-    # 3 roles simples. El catálogo real tiene 6. Los que no están
-    # mapeados explícitamente quedan sin privilegios elevados por
-    # seguridad (mejor negar de más que de menos, mientras se define
-    # el sistema de permisos completo).
     ROL_MAP = {
         "Estudiante": "estudiante",
         "Docente": "docente",
